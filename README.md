@@ -2,7 +2,7 @@
 
 Kim Phuc Tran · Python laboratory companion to the English textbook.
 
-[Read the complete English textbook (PDF)](textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated guide to all twelve chapters](textbook/COURSE.md)
+[Read the complete English textbook (PDF)](textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated chapters and appendices](textbook/COURSE.md)
 
 ## Teaching and publication history
 
@@ -10,13 +10,17 @@ Kim Phuc Tran · Python laboratory companion to the English textbook.
 |---|---|
 | 2012 | Kim Phuc Tran wrote the original course manuscript for *Thiết bị điều khiển tự động công nghiệp* (Industrial Automatic Control Devices). |
 | 2013 | He taught the course at Dong A University in Da Nang, Vietnam. |
-| 2026 | He revised and completed the English textbook. This edition includes illustrated device studies, four Python laboratories and a virtual commissioning project. |
+| 2026 | He revised and completed the English textbook. The 12 chapters and two appendices include 24 figures, four Python laboratories and a virtual commissioning project. The English manuscript uses the Springer Nature monograph LaTeX style. |
 
 [Teaching profile of Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
 
 Follow a product through a simulated weighing conveyor. Convert a transmitter current to kilograms, reconstruct a PLC scan from its trace, compare two drive responses, and separate a motor-current alarm from an unusable measurement. A commissioning exercise brings the scale, drive and diverter together. The experiments use synthetic signals and run offline.
 
 **Laboratory guides** · [English](guides/en.md) · [Français](guides/fr.md) · [Nederlands](guides/nl.md) · [Tiếng Việt](guides/vi.md)
+
+Chapter 9 follows a field measurement through IO-Link, OPC UA and MQTT/Sparkplug to the industrial data consumer. Its TSN example sizes an egress window and checks the physical timing budget. Appendix B examines PLC migration, standby transfer and historian recovery under load. [Read the IIoT section](textbook/COURSE.md#9-field-instrumentation-and-the-industrial-internet-of-things) · [Work through the PLC deployment exercises](textbook/COURSE.md#appendix-b-the-deployment-of-a-plc)
+
+The [standalone Appendix B deployment exercise](extension/README.md) simulates standby handover and telemetry backlog clearance with adjustable delays and rates.
 
 ## Run a first experiment
 

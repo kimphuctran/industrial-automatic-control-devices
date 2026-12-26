@@ -4,7 +4,7 @@
 
 This English learning guide follows a carton from the first sensor transition to a verified sorting decision. A second case follows water through a rinse tank, control valve and spray bar. The two processes pose a recurring engineering question: which independently observed signal would establish that a requested action actually occurred?
 
-The original manuscript dates to 2012. Kim Phuc Tran taught the course at Dong A University in Da Nang, Vietnam, in 2013. He revised and completed the English textbook in 2026. The current edition includes connected instrumentation, model-based maintenance and reproducible virtual commissioning. [Author’s teaching profile](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
+The original manuscript dates to 2012. Kim Phuc Tran taught the course at Dong A University in Da Nang, Vietnam, in 2013. He revised and completed the English textbook in 2026. The English manuscript is typeset in the Springer Nature monograph LaTeX style. Its twelve chapters and two appendices include 24 figures, connected instrumentation, model-based maintenance, virtual commissioning and PLC deployment. [Author’s teaching profile](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
 
 [Read the complete English textbook (PDF)](Industrial_Automatic_Control_Devices.pdf) · [Run the Python practicals](../README.md)
 
@@ -33,7 +33,7 @@ The initial carton needs 360 mm of travel and a command at 0.550 s. The shorter 
 
 </details>
 
-## 2. Choosing sensors that can see the process
+## 2. Industrial position, speed and presence sensors
 
 **Learning question.** Can the detector distinguish a short clear gap between adjacent products?
 
@@ -56,7 +56,7 @@ There are 2,000 increments per revolution, or 0.10 mm per increment. The belt es
 
 </details>
 
-## 3. From loop current to a defensible measurement
+## 3. Industrial measurement and current loops
 
 **Learning question.** Could a beautifully linear PLC trend still be wrong in engineering units?
 
@@ -79,7 +79,7 @@ The nominal mass is 10 kg. In the baseline, the largest corrected validation err
 
 </details>
 
-## 4. Selecting the device that does the work
+## 4. Contactors, valves and pneumatic actuators
 
 **Learning question.** If a contactor closes or a valve changes state, what evidence shows that the load moved?
 
@@ -194,7 +194,7 @@ The initial path takes 10 s against an 8 s window, finishing 2 s late. Removing 
 
 </details>
 
-## 9. Connecting a field device to the production record
+## 9. Field instrumentation and the Industrial Internet of Things
 
 **Learning question.** How old is a measurement whose value has not changed?
 
@@ -212,6 +212,10 @@ A reading can remain unchanged while the sensor continues sampling normally. A h
 Acquisition age is 8 ms, composed of 4 ms transport and 4 ms waiting. It passes. Using the last-change timestamp would give 38 ms and an erroneous stale result. If no further acquisition arrives, observed age reaches 30 ms at 70 ms and the evidence is then too old.
 
 </details>
+
+**Protocol reading.** Revisit the 29 ms budget with two consumers. An HMI can subscribe to filtered changes, while an event recorder needs a record of every qualified edge. Check how a monitored item's sampling interval, filter and queue interact with the subscription's publishing interval. For a scheduled network, check the industrial profile separately from the end-to-end delay of the equipment. [OPC UA Part 4, Services, v1.05.07, 15 April 2026](https://reference.opcfoundation.org/specs/OPC-10000-4) · [IEC/IEEE 60802:2026, industrial TSN profile, 29 June 2026](https://webstore.iec.ch/en/publication/60188)
+
+A controller-to-device specification under review may describe a promising interface before conforming equipment is available. When selecting teaching examples, record which released revision a device supports. The December 2026 UAFX announcement identifies the new controller-to-device material as release candidates for member review. [OPC Foundation, December 2026](https://opcconnect.opcfoundation.org/2026/12/opc-ua-fx-extends-from-controllers-to-field-devices/)
 
 ## 10. Model-based monitoring and AI at the machine edge
 
@@ -276,4 +280,38 @@ The integrated case combines the calibrated scale, speed loop and gate state mac
 
 In the 40 ms age challenge the third item's extension is interrupted at 4,210 ms. Reset at 4,500 ms and start at 4,600 ms restore operation. At exactly 30 ms the frame remains eligible, so the challenge fails to demonstrate the stale trip. A downstream passage detector with a unique time or identity association would supply additional disposition evidence.
 
+</details>
+
+## Appendix A. Engineering reference and teaching plan
+
+Use the glossary and formula sheet to check signal meanings and units. The twelve-week plan pairs field-device selection with trace analysis and ends with a commissioning dossier. In the dossier, give every acceptance requirement an observable outcome, a time origin and an independent means of checking the result.
+
+## Appendix B. The deployment of a PLC
+
+**Learning question.** A compact PLC and a virtual PLC execute the same sequence. Which observations establish that the replacement meets the same physical deadline?
+
+A migration can preserve programme logic while changing the input acquisition phase, task scheduling and delivery of outputs. Compare corresponding event identities and order, then compare their timestamps. If reference transitions occur at 42, 105 and 170 ms and the replacement gives 46, 111 and 173 ms, the largest timing displacement is 6 ms. At 0.8 m/s this represents 4.8 mm of belt travel. Adding a possible 1.0 mm mounting error gives 5.8 mm against a 5 mm integrated tolerance. A language or exchange specification supplies the scope for a software comparison; the installed I/O and timing complete the physical argument. [IEC 61131-3:2025, programming languages, edition 4](https://webstore.iec.ch/en/publication/68533)
+
+![Timeline of standby transfer from last applied output to the standby controller's first validated output](figures/standby_gap.png)
+
+*Figure B.1. The last accepted command precedes controller failure by 3 ms. Detection, transfer, validation and delivery occupy another 19 ms.*
+
+**Exercise 1.** A standby installation permits at most 20 ms between applied output updates. Detection takes 8 ms, ownership transfer 4 ms, validation 5 ms and delivery 2 ms. Use the timeline to issue a verdict. Identify an unresolved process question that even a successful transfer cannot answer.
+
+<details>
+<summary>Check the transfer verdict</summary>
+
+The next command is applied 19 ms after failure and 22 ms after the preceding output update. The 20 ms inter-update requirement is exceeded by 2 ms. The controller's role change cannot by itself establish where a product already in the diverter ended up.
+</details>
+
+![Boundary between local PLC control, supervisory requests and stored historian telemetry](figures/plc_service_boundary.png)
+
+*Figure B.2. The PLC owns local control actions. Requests have a defined owner and revision. Buffered telemetry returns to the history service after reconnection.*
+
+**Exercise 2.** An edge historian stores 16 channels at 10 records per second per channel. Each record occupies 64 bytes. Size its payload buffer for a 15 min outage, add a 25% capacity reserve, then calculate the backlog clearance time at 30,720 bytes/s total drain capacity while new records continue to arrive. Explain why a recovered historical sample can be useful for auditing but too old for sorting.
+
+<details>
+<summary>Check the buffer and recovery time</summary>
+
+Live generation is 10,240 bytes/s. The outage creates 9,216,000 bytes and the reserved buffer is 11,520,000 bytes before filesystem and protocol overhead. The net clearance rate is 20,480 bytes/s, so clearance takes 450 s. The sample's acquisition time remains relevant to its original batch, while the current decision must respect its own much shorter freshness limit.
 </details>
