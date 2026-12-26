@@ -1,0 +1,62 @@
+# Travaux pratiques de commande industrielle
+
+[English](en.md) · [Français](fr.md) · [Nederlands](nl.md) · [Tiếng Việt](vi.md)
+
+Depuis la racine du dépôt, lancer `python -m device_labs all --out results`. Ouvrir les CSV et `results/summary.json`. Un tableur français doit utiliser la virgule comme séparateur de champs et le point comme séparateur décimal. Pour chaque expérience, rendre un extrait annoté, une prédiction, le résultat de la variante et une limite de l'essai. Les seuils et délais sont propres à cette simulation.
+
+## 1. Étalonner une voie de pesage
+
+Le transmetteur 0–20 kg délivre nominalement 4–20 mA. À partir de cinq masses étalons, ajuster le courant en fonction de la masse, puis inverser la droite pour calculer la masse indiquée. Dans `calibration.csv`, les quatre masses de vérification (2, 7, 13 et 18 kg) sont distinctes des masses d'étalonnage. Calculer sur ces quatre lignes le maximum de l'erreur absolue avant et après correction. On obtient respectivement 0,1375 et 0,01011 kg pour une limite fixée à 0,05 kg.
+
+```sh
+python -m device_labs calibration --span-shift-pct 1 --out results/drift
+```
+
+La sensibilité varie de 1 % après l'étalonnage. L'erreur maximale corrigée atteint 0,16989 kg. Identifier la masse qui fixe ce maximum. Expliquer pourquoi réexaminer les cinq valeurs qui ont servi à l'ajustement ne révèle pas cette dérive. Quelles mesures supplémentaires faudrait-il pour étudier une hystérésis ?
+
+## 2. Suivre un vérin cycle par cycle
+
+Une électrovanne alimentée commande la sortie d'un vérin à rappel par ressort. Chaque ligne de `sequence.csv` contient les entrées lues au début du cycle, puis l'état et la commande calculés. À la mise sous tension, l'automate simulé est en HOLD. Avec des entrées valides et le vérin rentré, un front de réarmement donne STOPPED, puis un front de marche distinct donne READY. Deux fins de course simultanément actifs, une trame invalide ou la perte de l'autorisation de fonctionnement entraînent HOLD.
+
+```sh
+python -m device_labs sequence --scenario nominal --out results/nominal
+python -m device_labs sequence --scenario jam --out results/jam
+```
+
+En fonctionnement nominal, une pièce déclenche la sortie à 40 ms. Le fin de course sorti est lu à 60 ms, le fin de course rentré à 90 ms. Avec un vérin bloqué, le retour de position attendu manque au terme de 80 ms. Relever le premier cycle qui coupe la commande. Dans l'essai par défaut, une trame périmée arrive à 110 ms. Expliquer l'absence de redémarrage à 120 ms et le retour à READY à 180 ms.
+
+## 3. Observer la saturation d'un variateur
+
+Le moteur simulé atteint 240 tr/min à pleine commande. Sa constante de temps vaut 0,60 s. Les deux correcteurs PI sont échantillonnés à 0,05 s. La consigne passe de 140 à 320 tr/min à 2 s, puis à 120 tr/min à 5 s. L'intégration conditionnelle suspend l'accumulation lorsque celle-ci aggraverait la saturation. Dans `speed.csv`, comparer le terme intégral et le rapport de commande des deux correcteurs à 5 s.
+
+Sur les sept secondes qui suivent la baisse de consigne, l'intégrale numérique de l'erreur absolue vaut 26,81 (tr/min)·s avec intégration conditionnelle et 301,64 avec le PI ordinaire. Le temps nécessaire pour rester dans la bande ±3 tr/min jusqu'à la fin de l'essai vaut respectivement 1,45 et 3,20 s. Pour recalculer ces valeurs, utiliser les vitesses de fin de pas.
+
+```sh
+python -m device_labs speed --high-rpm 180 --out results/reachable
+```
+
+Les deux correcteurs atteignent désormais un temps de stabilisation de 1,20 s. Relier ce résultat au temps passé en saturation. Quelles données électriques manquent pour déduire le courant réel du moteur ?
+
+## 4. Distinguer une anomalie de courant d'une donnée inutilisable
+
+Un modèle fournit un courant de référence à partir de la masse et de la vitesse. Les 20 premiers échantillons sains fixent le seuil à la plus grande valeur absolue du résidu plus 0,06 A, soit 0,09499 A. Les 70 arrivées suivantes servent à l'évaluation. Un décalage de 0,50 A est injecté entre 50 et 69 s inclus. Deux échantillons admissibles consécutifs doivent dépasser le seuil pour déclencher l'alarme d'état. Une trame périmée, horodatée dans le futur ou signalée invalide remet le compteur à zéro.
+
+Dans `monitor.csv`, suivre la première alarme à 51 s, les trames périmées à 54 et 55 s et la reprise à 56 s. Le système peut évaluer 64/70 arrivées. Il signale 14/17 échantillons de défaut admissibles et 0/47 échantillons sains admissibles. Les six autres génèrent une alarme de qualité. Expliquer pourquoi ce résultat, obtenu sur un défaut unique, ne mesure pas un taux de détection par événement en usine.
+
+```sh
+python -m device_labs monitor --age-limit-s 5 --out results/age5
+```
+
+La couverture passe à 67/70. Identifier les trois exclusions restantes et justifier le choix d'un délai acceptable à partir de la dynamique du procédé.
+
+## 5. Recette d'une cellule de tri
+
+Dans `capstone.csv`, la bascule, le variateur et le vérin fonctionnent ensemble avec un pas de 10 ms. La consigne vaut 140 tr/min. Une masse indiquée supérieure à 12 kg déclenche une demande de déviation si la vitesse est à ±3 tr/min de la consigne à l'arrivée. Les pièces pèsent 8, 14, 16 et 17,5 kg. Le scénario nominal termine trois cycles de déviation.
+
+Pendant la déviation de la troisième pièce, une trame de position âgée de 40 ms arrive à 4210 ms pour une limite de 30 ms. La commande de sortie tombe dans le même cycle. Le retour des trames fraîches laisse la machine en HOLD, puis viennent le réarmement à 4500 ms et la marche à 4600 ms. Deux déviations se terminent. Consigner le devenir de la pièce interrompue comme indéterminé.
+
+```sh
+python -m device_labs capstone --fault-age-ms 30 --out results/boundary
+```
+
+À la limite exacte de 30 ms, le scénario de défaut échoue à démontrer le déclenchement attendu. Le scénario nominal reste accepté. Produire une fiche de recette avec l'exigence, l'instant observé, le signal et le verdict. Proposer une mesure indépendante du passage en sortie. Barème sur 10 : étalonnage et unités (2), chronologie (2), dynamique du variateur (2), dénominateurs des alarmes (2), traçabilité de la recette (2).
