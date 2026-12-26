@@ -2,6 +2,12 @@
 
 [English](en.md) · [Français](fr.md) · [Nederlands](nl.md) · [Tiếng Việt](vi.md)
 
+## Geschiedenis van het vak
+
+Kim Phuc Tran schreef het oorspronkelijke manuscript in **2012** en doceerde het vak in **2013** aan Dong A University in Da Nang, Vietnam. In **2026** heeft hij de Engelstalige editie van het leerboek herzien en voltooid. De Pythonpractica in deze repository horen bij die editie.
+
+[Engelstalig leerboek](../textbook/Industrial_Automatic_Control_Devices.pdf) · [Geïllustreerde studiegids in het Engels](../textbook/COURSE.md)
+
 Voer vanuit de hoofdmap `python -m device_labs all --out results` uit. Open de CSV-bestanden en `results/summary.json`. De CSV-bestanden gebruiken een komma als veldscheidingsteken en een punt als decimaalteken. Lever per proef een gemarkeerd fragment van de meetgegevens, een voorspelling, de uitkomst van een gewijzigde proef en een beperking van de meting in. De toleranties en tijden zijn specificaties voor deze simulatie.
 
 ## 1. Een weegzender kalibreren

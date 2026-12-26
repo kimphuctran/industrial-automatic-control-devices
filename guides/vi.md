@@ -2,6 +2,12 @@
 
 [English](en.md) · [Français](fr.md) · [Nederlands](nl.md) · [Tiếng Việt](vi.md)
 
+## Lịch sử giảng dạy và biên soạn
+
+Kim Phuc Tran biên soạn bản thảo học phần *Thiết bị điều khiển tự động công nghiệp* năm **2012** và giảng dạy học phần tại Đại học Đông Á, Đà Nẵng, năm **2013**. Năm **2026**, tác giả hiệu đính và hoàn thiện giáo trình tiếng Anh. Các bài thực hành Python trong kho mã này đi kèm ấn bản năm 2026.
+
+[Giáo trình tiếng Anh](../textbook/Industrial_Automatic_Control_Devices.pdf) · [Hướng dẫn minh họa bằng tiếng Anh](../textbook/COURSE.md)
+
 Tại thư mục gốc của kho mã, chạy `python -m device_labs all --out results`. Mở các tệp CSV và `results/summary.json`. Tệp CSV dùng dấu phẩy để phân cột, dấu chấm cho phần thập phân. Với mỗi bài, nộp một trích đoạn dữ liệu có chú thích, dự đoán trước khi đổi tham số, kết quả thu được và một giới hạn của phép thử. Các ngưỡng và thời gian dưới đây là yêu cầu của mô hình dùng trong lớp.
 
 ## 1. Kiểm tra một kênh cân

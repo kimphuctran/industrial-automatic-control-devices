@@ -2,6 +2,12 @@
 
 [English](en.md) · [Français](fr.md) · [Nederlands](nl.md) · [Tiếng Việt](vi.md)
 
+## Course history
+
+Kim Phuc Tran wrote the original manuscript in **2012** and taught *Industrial Automatic Control Devices* at Dong A University in Da Nang, Vietnam, in **2013**. He revised and completed the English edition in **2026**. The Python laboratories in this repository accompany that edition.
+
+[English textbook](../textbook/Industrial_Automatic_Control_Devices.pdf) · [Illustrated course guide](../textbook/COURSE.md)
+
 Run `python -m device_labs all --out results` in the repository root. Read each CSV as a time trace, except the calibration CSV, where a row corresponds to one reference mass. For each experiment submit one annotated excerpt, a predicted change, the result, and one limitation of the evidence. All timing, tolerance and acceptance limits below are exercise specifications.
 
 ## 1. Can the scale release a product?

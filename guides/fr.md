@@ -2,6 +2,12 @@
 
 [English](en.md) · [Français](fr.md) · [Nederlands](nl.md) · [Tiếng Việt](vi.md)
 
+## Historique du cours
+
+Kim Phuc Tran a rédigé le manuscrit initial en **2012** et a enseigné ce cours à l’Université Dong A, à Da Nang, au Vietnam, en **2013**. En **2026**, il a révisé et achevé l’édition anglaise du manuel. Les travaux pratiques en Python accompagnent cette édition.
+
+[Manuel en anglais](../textbook/Industrial_Automatic_Control_Devices.pdf) · [Guide illustré en anglais](../textbook/COURSE.md)
+
 Depuis la racine du dépôt, lancer `python -m device_labs all --out results`. Ouvrir les CSV et `results/summary.json`. Un tableur français doit utiliser la virgule comme séparateur de champs et le point comme séparateur décimal. Pour chaque expérience, rendre un extrait annoté, une prédiction, le résultat de la variante et une limite de l'essai. Les seuils et délais sont propres à cette simulation.
 
 ## 1. Étalonner une voie de pesage
