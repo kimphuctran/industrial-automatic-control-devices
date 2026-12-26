@@ -1,0 +1,279 @@
+# Industrial Automatic Control Devices
+
+**Kim Phuc Tran**
+
+This English learning guide follows a carton from the first sensor transition to a verified sorting decision. A second case follows water through a rinse tank, control valve and spray bar. The two processes pose a recurring engineering question: which independently observed signal would establish that a requested action actually occurred?
+
+The original manuscript dates to 2012. Kim Phuc Tran taught the course at Dong A University in Da Nang, Vietnam, in 2013. He revised and completed the English textbook in 2026. The current edition includes connected instrumentation, model-based maintenance and reproducible virtual commissioning. [Author’s teaching profile](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
+
+[Read the complete English textbook (PDF)](Industrial_Automatic_Control_Devices.pdf) · [Run the Python practicals](../README.md)
+
+Work through each question before opening the checkpoint. Diagrams in the device chapters describe the example stated in their captions. The laboratory traces are deterministic records of separate, identified simulations. Typical deliverables are a marked-up signal path, a short calculation with units and an observation that could overturn the proposed diagnosis.
+
+## 1. Reading a machine through its devices
+
+**Learning question.** Where must the centre of a carton be when the pusher reaches it?
+
+The entry beam timestamps a leading edge. The pusher acts on the side of the carton, and its centre starts upstream of the beam. Even a perfectly repeatable cylinder can miss if the controller measures from the wrong feature. Follow three quantities on the drawings: belt travel, delay from sensing to motion, and the distance remaining after motion starts.
+
+![Plan view of the transfer station at first entry detection](figures/conveyor_device_map.png)
+
+*Figure 1.1. Plan view of the transfer station at first entry detection. The entry beam senses the leading edge, while the pusher is aligned to the desired carton centre.*
+
+![Carton position during an assumed command-to-motion sequence](figures/field_timing.png)
+
+*Figure 1.2. Carton position during an assumed command-to-motion sequence.*
+
+**Exercise.** A 120 mm carton moves at 0.60 m/s. Its leading edge breaks the beam 300 mm upstream of the desired centre position. Command-to-contact time is 50 ms. Draw the centre at detection, find the command time and repeat for an 80 mm carton. State one condition that makes a timed command unreliable.
+
+<details>
+<summary>Check your reasoning</summary>
+
+The initial carton needs 360 mm of travel and a command at 0.550 s. The shorter carton needs 340 mm and a command at about 0.517 s. An independently observed change in belt speed or carton slip would invalidate a simple fixed-time assumption.
+
+</details>
+
+## 2. Choosing sensors that can see the process
+
+**Learning question.** Can the detector distinguish a short clear gap between adjacent products?
+
+The duration of an optical pulse depends on target length and speed. Sensor electronics and input qualification further affect the interval the task can observe. Electrical compatibility is a separate question. Trace conventional current through a sourcing sensor and its sinking input before deciding what voltage the PLC sees. For an encoder, distinguish channel cycles from decoded increments.
+
+![Equivalent circuit of a PNP sensor and a sinking digital input, shown with the switch open](figures/sourcing_input_concept.png)
+
+*Figure 2.1. Equivalent circuit of a PNP sensor and a sinking digital input, shown with the switch open. The arrow gives the conventional load-current direction when the switch closes.*
+
+![Ideal quadrature signals and four successive counted transitions](figures/field_encoder.png)
+
+*Figure 2.2. Ideal quadrature signals and four successive counted transitions.*
+
+**Exercise.** A roller has a circumference of 200 mm. An encoder produces 500 A-channel cycles per revolution with ×4 decoding. A count rises by 245 in 50 ms. Derive the displacement, mean speed and count rate. State what measurement would reveal slip.
+
+<details>
+<summary>Check your reasoning</summary>
+
+There are 2,000 increments per revolution, or 0.10 mm per increment. The belt estimate is 24.5 mm in 50 ms, 490 mm/s and 4,900 increments/s. A separate observation of product travel is needed to detect a carton sliding relative to the roller.
+
+</details>
+
+## 3. From loop current to a defensible measurement
+
+**Learning question.** Could a beautifully linear PLC trend still be wrong in engineering units?
+
+A current-loop audit has an electrical part and a metrological part. Sum the required voltage drops at the worst current and compare with the available supply. Then convert the observed current to engineering units and challenge the conversion at independent reference points. Keep the underlying calibration readings, residuals and subsequent adjustment as separate records.
+
+![Series-loop budget](figures/loop_voltage_budget.png)
+
+*Figure 3.1. Series-loop budget. The transmitter, receiver, cable resistance and fixed-drop interface share the same loop current.*
+
+![Measured current residual at five simulated calibration pressures](figures/field_calibration.png)
+
+*Figure 3.2. Measured current residual at five simulated calibration pressures.*
+
+**Exercise.** A 0–20 kg transmitter produces 12 mA. Calculate the nominal mass. Run the calibration experiment, compute the largest absolute validation error over four held-out masses, then introduce a 1% span shift after calibration. Which check detects the change?
+
+<details>
+<summary>Check your reasoning</summary>
+
+The nominal mass is 10 kg. In the baseline, the largest corrected validation error is about 0.01011 kg, within the exercise limit of 0.05 kg. The shifted transmitter reaches about 0.16989 kg and fails. A new measurement at a check mass distinguishes drift from a stored arithmetic error.
+
+</details>
+
+## 4. Selecting the device that does the work
+
+**Learning question.** If a contactor closes or a valve changes state, what evidence shows that the load moved?
+
+Draw a line through the energy path from supply to load, and a separate line through the command and feedback path. An auxiliary contact can indicate the position of a switching mechanism; a belt sensor can indicate belt motion. On a cylinder, pressure acts on two unequal effective areas. Force and speed calculations require different operating quantities.
+
+![Functional paths in a contactor starter](figures/contactor_paths.png)
+
+*Figure 4.1. Functional paths in a contactor starter. The auxiliary contact reports the switching mechanism’s state. A separate belt sensor observes motion. Only the principal energy and signal paths are shown.*
+
+![Calculated cylinder forces against driving pressure for the specified bore, rod, friction and backpressure](figures/field_force.png)
+
+*Figure 4.2. Calculated cylinder forces against driving pressure for the specified bore, rod, friction and backpressure.*
+
+![Section through the double-acting cylinder and projections of its two working areas](figures/cylinder_force_sections.png)
+
+*Figure 4.3. Section through the double-acting cylinder and projections of its two working areas. Gauge pressure acts in opposing directions on unequal areas.*
+
+**Exercise.** A conveyor resists motion with 100 N. Its effective translated mass is 80 kg and its roller radius is 0.060 m. Find the roller torque at steady speed and while the belt accelerates at 0.80 m/s². Explain why a contactor's auxiliary contact cannot verify either value.
+
+<details>
+<summary>Check your reasoning</summary>
+
+The steady torque is 6.00 N·m. The ramp adds 64 N, giving 9.84 N·m at the roller. An auxiliary contact observes the switching mechanism. To check motion, measure the belt or shaft; to verify torque, use independent mechanical evidence appropriate to that quantity.
+
+</details>
+
+## 5. PLC inputs, scan timing and control logic
+
+**Learning question.** What information survives between two PLC input snapshots?
+
+A normal cyclic task only sees the states that reach its input image when it samples. A latch can remember that at least one event occurred, while a counter can preserve multiplicity. Ladder logic must then make clear which permissive or stop acts on each branch and whether feedback confirms a physical result.
+
+![Two qualified input waveforms seen by the same 10 ms PLC task](figures/plc_input_snapshots.png)
+
+*Figure 5.1. Two qualified input waveforms seen by the same 10 ms PLC task. The first waveform rises and falls between two snapshots.*
+
+![Two short pulses produce different records in a sampled input, a one-bit latch and a cumulative hardware counter](figures/plc_capture_memory.png)
+
+*Figure 5.2. Two short pulses produce different records in a sampled input, a one-bit latch and a cumulative hardware counter. The latch clears immediately after its 20 ms read in this example.*
+
+![Fan run request in ladder diagram](figures/plc_fan_rung.png)
+
+*Figure 5.3. Fan run request in ladder diagram. A true permissive and an inactive stop are required on both branches.*
+
+**Exercise.** Assume immediate input qualification and a task sampling at 0, 10 and 20 ms. Two high pulses occupy [2, 4) and [6, 8) ms. Predict the register content at 10 ms for a sampled bit, an initially cleared one-bit latch and an initially zero hardware counter that can handle both pulses.
+
+<details>
+<summary>Check your reasoning</summary>
+
+The sampled bit is low, the latch is set, and the counter reads two. Now move one pulse across the 10 ms boundary and repeat. Declare when a latch is read and cleared so that each prediction is testable.
+
+</details>
+
+## 6. Sequencing a pneumatic diverter
+
+**Learning question.** When can a machine resume after a cylinder fails to reach its expected position?
+
+Read each transition as a claim about a command, a physical confirmation and a deadline. An interrupted cycle also leaves a product record to reconcile. The chapter's stationary-carton sequence includes a dwell. The faster companion simulation retracts as soon as the extended position is confirmed.
+
+![Diverter command, independent end-position feedback and resulting state over a successful cycle](figures/diverter_trace.png)
+
+*Figure 6.1. Diverter command, independent end-position feedback and resulting state over a successful cycle. The return command is issued at 310 ms. The Extended indication clears at 360 ms.*
+
+![Recovery decision for the simulated diverter](figures/diverter_restart_decisions.png)
+
+*Figure 6.2. Recovery decision for the simulated diverter. After a fault, restoration of the permissive and an admissible position are checked together with the interrupted product record. Reset and enable are separate events.*
+
+**Exercise.** In the companion run the nominal and jam scenarios. Inspect the part request at 40 ms and label the first scan at which the expected feedback differs. Identify the first scan at which the controller can declare a timeout. Predict the outcome if confirmation is first observed exactly on the deadline.
+
+<details>
+<summary>Check your reasoning</summary>
+
+The nominal extended switch is observed at 60 ms while the jammed trace still awaits feedback. The 80 ms deadline after a 40 ms command expires at 120 ms. A confirmation observed exactly on the deadline is accepted. A later first confirmation is late. Fresh inputs, a separate reset and a subsequent start are relevant to recovery.
+
+</details>
+
+## 7. Drives, encoders and speed regulation
+
+**Learning question.** Why might a controller integrate while the drive is already limited?
+
+The PLC can clamp its own request while the drive enforces a tighter downstream limit. Keep the computed request, transmitted command, drive-admitted demand and independent speed in distinct channels. An encoder attached to the motor measures a different shaft from the roller unless the transmission ratio is accounted for.
+
+![PI demand, the PLC clamp and a downstream limit in the teaching model](figures/drive_limit_feedback.png)
+
+*Figure 7.1. PI demand, the PLC clamp and a downstream limit in the teaching model. The teal return path uses the unconstrained request for the local antiwindup check. The separate drive feedback can reveal a tighter limit.*
+
+**Exercise.** With a 100 mm roller, a 10:1 motor-to-roller ratio and 1,500 motor rpm, compute nominal belt speed. Then compare a PLC request of 85% with a drive ceiling of 75%. Identify the measurement needed to decide whether the load actually accelerated.
+
+<details>
+<summary>Check your reasoning</summary>
+
+Nominal speed is π × 0.100 × 150/60 ≈ 0.785 m/s under the no-slip assumption. A PLC with a local 0–100% limit considers 85% admissible. A drive report of its applied reference and an independent belt-speed observation can distinguish a tighter drive limit from mechanical slip.
+
+</details>
+
+## 8. Operator displays, alarms and maintenance evidence
+
+**Learning question.** Will the operator and equipment finish responding before the tank reaches its consequence level?
+
+An HMI alarm must describe an actionable condition, its origin and time, and the response the operating team can actually complete. Evaluate the full timing path. Acknowledgement records an interaction with the HMI; it does not demonstrate that the process condition disappeared.
+
+![Alarm-response time budget for a tank rising at one percentage point per second](figures/alarm_response_window.png)
+
+*Figure 8.1. Alarm-response time budget for a tank rising at one percentage point per second. The vertical marker is the time the level reaches 90%, while the end of the bar is the proposed response completion.*
+
+**Exercise.** The tank rises from 82% toward 90% at one percentage point per second. Detection can take 1.5 s, the on-delay 2 s and display delivery 0.5 s. The operator and equipment require another 6 s. Compare the available time with the required response, then recalculate if the on-delay is removed.
+
+<details>
+<summary>Check your reasoning</summary>
+
+The initial path takes 10 s against an 8 s window, finishing 2 s late. Removing the on-delay gives 8 s with no nominal margin for measurement error or a faster rise. A trace should identify the time of alarm generation, its delivery and the actual process response.
+
+</details>
+
+## 9. Connecting a field device to the production record
+
+**Learning question.** How old is a measurement whose value has not changed?
+
+A reading can remain unchanged while the sensor continues sampling normally. A historian may timestamp changes, a gateway may record receipt, and a controller may use data later still. State what the timestamp means and identify the physical speed, clock bound and downstream delay that set the admissible age.
+
+![Acquisition, receipt and decision on a common time axis](figures/field_timestamps.png)
+
+*Figure 9.1. Acquisition, receipt and decision on a common time axis. The final 30.0 mm acquisition occurs at 40 ms, reaches the consumer at 44 ms and is used at 48 ms. The last value change occurred at 10 ms.*
+
+**Exercise.** The last change is timestamped 10 ms. A new acquisition of the same value occurs at 40 ms, reaches the consumer at 44 ms and is used at 48 ms. Calculate acquisition age, transport time and waiting time at the consumer. Would the reading pass a 29 ms observed-age rule?
+
+<details>
+<summary>Check your reasoning</summary>
+
+Acquisition age is 8 ms, composed of 4 ms transport and 4 ms waiting. It passes. Using the last-change timestamp would give 38 ms and an erroneous stale result. If no further acquisition arrives, observed age reaches 30 ms at 70 ms and the evidence is then too old.
+
+</details>
+
+## 10. Model-based monitoring and AI at the machine edge
+
+**Learning question.** Does a current residual indicate a change in the machine or a problem with the observation?
+
+A model predicts current at a specified load and speed. Evaluate the residual only when its input frame is eligible. A persistence rule needs memory, and that memory must have a defined response to stale data. Report detector performance alongside the fraction of opportunities at which it could evaluate a reading.
+
+![Motor-current residuals and alarm memory over ten arrivals](figures/residual_persistence.png)
+
+*Figure 10.1. Motor-current residuals and alarm memory over ten arrivals. Crosses denote ineligible frames. The consecutive count clears at 54 s and resumes at one when fresh evidence returns at 56 s.*
+
+**Exercise.** Run the monitor experiment. Trace arrivals from 50 to 57 s and explain the alarm at 51 s, its absence at 56 s and its return at 57 s. Report the fractions of all observations evaluated, eligible fault readings flagged and eligible healthy readings falsely flagged.
+
+<details>
+<summary>Check your reasoning</summary>
+
+The two old frames at 54 and 55 s clear the persistence count. The fresh high reading at 56 s starts it again; a second high reading at 57 s triggers the condition alarm. Coverage is 64/70, conditional fault detection is 14/17, and the false-positive count is 0/47. All fault samples belong to one synthetic episode.
+
+</details>
+
+## 11. A process-control application: the rinse-water station
+
+**Learning question.** Can a stable tank level establish that the spray bar receives the required flow?
+
+Level measures stored inventory and changes according to the difference between inflow and outflow. A pressure-based level instrument requires a density assumption. Flow through a restriction instead depends on differential pressure and the flow characteristic. Locate both sensing points on the process diagram before interpreting a trend.
+
+![Illustrative rinse-water circuit](figures/rinse_station.png)
+
+*Figure 11.1. Illustrative rinse-water circuit. Feed enters the vented tank. Its bottom pressure indicates level, while a separate pressure difference across the discharge flow element indicates flow to the spray bar.*
+
+![Two ideal pump cycles](figures/rinse_switching_cycle.png)
+
+*Figure 11.2. Two ideal pump cycles. With a 0.10 m threshold gap the pump runs for three minutes and stops for six minutes per cycle. The upper and lower dashed lines denote the switching levels.*
+
+**Exercise.** The tank area is 2.0 m² and the controller switches between 1.00 and 1.10 m. Pump flow is 6 m³/h, and the spray bar continuously consumes 2 m³/h. Compute fill and drain durations, starts per hour and pump duty. Increase consumption to 2.4 m³/h and predict the direction of change in starts per hour.
+
+<details>
+<summary>Check your reasoning</summary>
+
+The 0.20 m³ working volume fills in 3 min and drains in 6 min. That gives about 6.67 starts per hour and a duty of one third. At higher consumption the fill lasts 3 min 20 s and the drain 5 min, giving 7.2 starts per hour. Verifying actual discharge still requires independent process evidence.
+
+</details>
+
+## 12. Virtual commissioning of a weighing and sorting conveyor
+
+**Learning question.** Which acceptance test detects an interrupted diversion, and what remains unknown about the product?
+
+The integrated case combines the calibrated scale, speed loop and gate state machine. Distinguish the arrival decision from a completed mechanical stroke. A negative challenge is informative when its inputs actually exercise the specified boundary. The requirement for this process simulation permits frames up to and including age 30 ms.
+
+![Speed response after an unreachable request](figures/speed_recovery.png)
+
+*Figure 12.1. Speed response after an unreachable request. The measured pre-step speeds are plotted against the reference from the companion simulation.*
+
+![Gate command and home feedback for the third arrival](figures/capstone_interruption.png)
+
+*Figure 12.2. Gate command and home feedback for the third arrival. The vertical dotted line marks the challenged scan, 10 ms after the arrival. Within each lane, a high trace means the corresponding bit is one.*
+
+**Exercise.** Run the default capstone. At 4,200 and 4,210 ms compare command, home feedback and state in the two cases. Explain the three nominal versus two challenged completed cycles. Repeat with a 30 ms fault age and identify the acceptance predicate that changes. Propose a way to confirm the package's destination.
+
+<details>
+<summary>Check your reasoning</summary>
+
+In the 40 ms age challenge the third item's extension is interrupted at 4,210 ms. Reset at 4,500 ms and start at 4,600 ms restore operation. At exactly 30 ms the frame remains eligible, so the challenge fails to demonstrate the stale trip. A downstream passage detector with a unique time or identity association would supply additional disposition evidence.
+
+</details>

@@ -2,6 +2,10 @@
 
 Kim Phuc Tran · Python laboratory companion to the English textbook.
 
+The original manuscript dates to 2012. Kim Phuc Tran taught the course at Dong A University in Da Nang, Vietnam, in 2013 and revised and completed the English textbook in 2026. [Author’s teaching profile](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
+
+[Read the complete English textbook (PDF)](textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated guide to all twelve chapters](textbook/COURSE.md)
+
 Follow a product through a simulated weighing conveyor. Convert a transmitter current to kilograms, reconstruct a PLC scan from its trace, compare two drive responses, and separate a motor-current alarm from an unusable measurement. A commissioning exercise brings the scale, drive and diverter together. The experiments use synthetic signals and run offline.
 
 **Laboratory guides** · [English](guides/en.md) · [Français](guides/fr.md) · [Nederlands](guides/nl.md) · [Tiếng Việt](guides/vi.md)
