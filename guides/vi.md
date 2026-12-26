@@ -66,3 +66,14 @@ python -m device_labs capstone --fault-age-ms 30 --out results/boundary
 ```
 
 Gói dữ liệu có tuổi đúng 30 ms vẫn hợp lệ. Phép thử thay đổi này không chứng minh được việc ngắt lệnh do dữ liệu quá hạn, còn kịch bản bình thường vẫn đạt. Lập bảng nghiệm thu, ghi yêu cầu, thời điểm, tên tín hiệu và kết luận. Đề xuất một phép đo độc lập để xác nhận sản phẩm đi đúng cửa ra. Thang điểm 10 gồm hiệu chuẩn và đơn vị (2), trình tự vòng quét (2), đáp ứng truyền động (2), mẫu số của các tỷ lệ cảnh báo (2) và bằng chứng nghiệm thu tái lập được (2).
+
+## Từ PLC đến bảo trì dự đoán
+
+[Bài thực hành mở rộng chương 10](../extension/EDGE.md) xuất phát từ hướng nghiên cứu tiến sĩ của Le Hoang Nguyen. Ngưỡng cảnh báo hiệu chuẩn trên hai băng tải có dùng được cho băng tải thứ ba không? So sánh ngưỡng chuyển từ hai máy với ngưỡng hiệu chuẩn tại máy đích. Đếm số lần bắt đầu báo động giả trên mỗi giờ máy vận hành bình thường có dữ liệu hợp lệ. Giải thích đóng góp của dòng điện và độ rung ở giây thứ 1.252. Khi đổi sang máy số 0, trường hợp nào bỏ sót sự cố?
+
+```sh
+python -m extension.edge_conveyors
+python -m extension.edge_conveyors --target 0
+```
+
+Các tệp CSV do chương trình tạo ra chứa dữ liệu mô phỏng. Dùng [bộ dữ liệu thực nghiệm của ba hệ thống băng tải](https://doi.org/10.57745/OHCU8G) cho bài tập nghiên cứu riêng.

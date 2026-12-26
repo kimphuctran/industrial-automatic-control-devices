@@ -66,3 +66,14 @@ python -m device_labs capstone --fault-age-ms 30 --out results/boundary
 ```
 
 À la limite exacte de 30 ms, le scénario de défaut échoue à démontrer le déclenchement attendu. Le scénario nominal reste accepté. Produire une fiche de recette avec l'exigence, l'instant observé, le signal et le verdict. Proposer une mesure indépendante du passage en sortie. Barème sur 10 : étalonnage et unités (2), chronologie (2), dynamique du variateur (2), dénominateurs des alarmes (2), traçabilité de la recette (2).
+
+## De l’automate à la maintenance prédictive
+
+Le [complément au chapitre 10](../extension/EDGE.md) s’inspire des travaux de thèse de Le Hoang Nguyen. Un seuil réglé sur deux convoyeurs convient-il à un troisième ? Comparez ce seuil à celui que vous calibrez sur la machine cible. Comptez les déclenchements intempestifs par heure de fonctionnement normal avec données valides. Expliquez les contributions du courant et des vibrations à 1 252 s. Repérez la défaillance passée inaperçue sur la machine 0.
+
+```sh
+python -m extension.edge_conveyors
+python -m extension.edge_conveyors --target 0
+```
+
+Les fichiers CSV contiennent des données simulées. Utilisez les [mesures des trois bancs d’essai](https://doi.org/10.57745/OHCU8G) pour le travail de recherche distinct.

@@ -22,6 +22,12 @@ Chapter 9 follows a field measurement through IO-Link, OPC UA and MQTT/Sparkplug
 
 The [standalone Appendix B deployment exercise](extension/README.md) simulates standby handover and telemetry backlog clearance with adjustable delays and rates.
 
+## Predictive maintenance on three PLC-controlled conveyors
+
+[Chapter 10 case and Python exercise](extension/EDGE.md) · [Research dataset](https://doi.org/10.57745/OHCU8G)
+
+Le Hoang Nguyen’s doctoral research at GEMTEX connects the conveyor practical to human-centred edge AI. When the motor draws more current, which evidence would justify an inspection? Compare thresholds across machines, explain a vibration and current alarm, and measure false alarms and delay. The offline exercise uses simulated data. A separate assignment uses the published recordings.
+
 ## Run a first experiment
 
 Open a terminal in the directory containing this README. Use Python 3.8 or later. Each command uses only the standard library. If your interpreter is named `python3` or `py`, substitute that name.

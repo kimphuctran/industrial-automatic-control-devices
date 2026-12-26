@@ -66,3 +66,14 @@ python -m device_labs capstone --fault-age-ms 30 --out results/boundary
 ```
 
 Een bericht van precies 30 ms wordt toegelaten. Deze gewijzigde foutproef toont de vereiste uitschakeling niet aan, terwijl de nominale proef slaagt. Maak een acceptatietabel met per vereiste het tijdstip, signaal en oordeel. Stel een onafhankelijke meting voor om de productbestemming te bevestigen. Beoordeling op 10 punten: kalibratie en eenheden (2), scanvolgorde (2), aandrijfgedrag (2), noemers bij de alarmering (2) en reproduceerbaar acceptatiebewijs (2).
+
+## Van PLC tot voorspellend onderhoud
+
+De [uitbreiding bij hoofdstuk 10](../extension/EDGE.md) sluit aan bij het doctoraatsonderzoek van Le Hoang Nguyen. Werkt een alarmdrempel die op twee transportbanden is afgesteld ook op een derde? Vergelijk die drempel met een lokaal gekalibreerde drempel. Tel de valse alarmen per uur normaal bedrijf met geldige meetgegevens. Verklaar de bijdragen van motorstroom en trillingen op seconde 1252. Ga na wanneer het systeem de storing op machine 0 mist.
+
+```sh
+python -m extension.edge_conveyors
+python -m extension.edge_conveyors --target 0
+```
+
+De CSV-bestanden bevatten gesimuleerde waarden. Gebruik de [meetgegevens van de drie proefopstellingen](https://doi.org/10.57745/OHCU8G) voor de afzonderlijke onderzoeksopdracht.

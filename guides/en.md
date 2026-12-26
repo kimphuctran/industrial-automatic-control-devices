@@ -68,3 +68,14 @@ python -m device_labs capstone --fault-age-ms 30 --out results/boundary
 ```
 
 The simulator accepts frames of age ≤30 ms. The challenge now fails to demonstrate a stale trip, while the nominal case still passes. Produce an acceptance sheet with one row per requirement, citing time, signal and expected observation. Include one proposal for independent product-exit evidence. Score the submission out of 10: 2 points for units and calibration, 2 for scan chronology, 2 for drive recovery, 2 for data-quality denominators and 2 for reproducible commissioning evidence.
+
+## From the PLC to predictive maintenance
+
+In the [Chapter 10 extension](../extension/EDGE.md), Le Hoang Nguyen’s ongoing doctoral research motivates a practical question. Will an alarm calibrated on two conveyors transfer to a third? Compare the source and local thresholds, count false alarm starts per eligible healthy hour and explain the current and vibration terms at 1,252 s. Repeat with target 0 and identify the missed event.
+
+```sh
+python -m extension.edge_conveyors
+python -m extension.edge_conveyors --target 0
+```
+
+The CSV files contain simulated values. Use the [three-testbed dataset](https://doi.org/10.57745/OHCU8G) for the separate research exercise.

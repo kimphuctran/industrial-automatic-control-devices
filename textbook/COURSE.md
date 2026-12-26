@@ -236,6 +236,10 @@ The two old frames at 54 and 55 s clear the persistence count. The fresh high re
 
 </details>
 
+### From PLC signals to a maintenance decision
+
+In [Which conveyor needs an inspection?](../extension/EDGE.md), students extend the motor-current experiment to three machines and ask whether an alarm threshold survives a change of equipment. They trace the alert to current and vibration, distinguish operating conditions from data faults and justify the next measurement. The case draws on Le Hoang Nguyen’s ongoing doctorate on human-centred edge AI for predictive maintenance. It includes a [Python simulation](../extension/edge_conveyors.py) and a separate protocol for the [published conveyor recordings](https://doi.org/10.57745/OHCU8G).
+
 ## 11. A process-control application: the rinse-water station
 
 **Learning question.** Can a stable tank level establish that the spray bar receives the required flow?
