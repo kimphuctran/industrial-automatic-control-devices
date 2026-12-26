@@ -71,6 +71,8 @@ python -m device_labs capstone --fault-age-ms 30 --out results/boundary
 
 Le [complément au chapitre 10](../extension/EDGE.md) s’inspire des travaux de thèse de Le Hoang Nguyen. Un seuil réglé sur deux convoyeurs convient-il à un troisième ? Comparez ce seuil à celui que vous calibrez sur la machine cible. Comptez les déclenchements intempestifs par heure de fonctionnement normal avec données valides. Expliquez les contributions du courant et des vibrations à 1 252 s. Repérez la défaillance passée inaperçue sur la machine 0.
 
+Le [second exercice](../extension/EDGE.md#6-when-should-the-detector-adapt) s’appuie sur les travaux de thèse de Viet Hieu Tran. Pourquoi le système ne déclenche-t-il aucune alarme à 1,910 A à la seconde 1 140, alors qu’il en déclenche une à 1,810 A à la seconde 1 252 ? Comparez les charges et les vibrations. Que faut-il vérifier avant de mettre à jour le modèle de référence ?
+
 ```sh
 python -m extension.edge_conveyors
 python -m extension.edge_conveyors --target 0

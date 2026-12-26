@@ -73,6 +73,8 @@ The simulator accepts frames of age ≤30 ms. The challenge now fails to demonst
 
 In the [Chapter 10 extension](../extension/EDGE.md), Le Hoang Nguyen’s ongoing doctoral research motivates a practical question. Will an alarm calibrated on two conveyors transfer to a third? Compare the source and local thresholds, count false alarm starts per eligible healthy hour and explain the current and vibration terms at 1,252 s. Repeat with target 0 and identify the missed event.
 
+The [second case](../extension/EDGE.md#6-when-should-the-detector-adapt) draws on Viet Hieu Tran’s research. Why does 1.910 A at 1,140 s raise no alarm when 1.810 A at 1,252 s does? Compare the loads and vibrations. Explain what you would check before updating the reference model.
+
 ```sh
 python -m extension.edge_conveyors
 python -m extension.edge_conveyors --target 0

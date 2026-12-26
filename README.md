@@ -28,6 +28,8 @@ The [standalone Appendix B deployment exercise](extension/README.md) simulates s
 
 Le Hoang Nguyen’s doctoral research at GEMTEX connects the conveyor practical to human-centred edge AI. When the motor draws more current, which evidence would justify an inspection? Compare thresholds across machines, explain a vibration and current alarm, and measure false alarms and delay. The offline exercise uses simulated data. A separate assignment uses the published recordings.
 
+Viet Hieu Tran’s doctoral research adds a second question. [When should a detector adapt to a change in production?](extension/EDGE.md#6-when-should-the-detector-adapt) In the same replay, a higher motor current raises no alarm while a lower one triggers an alert. Reconstruct the two decisions and decide what evidence an operator would need before updating the baseline.
+
 ## Run a first experiment
 
 Open a terminal in the directory containing this README. Use Python 3.8 or later. Each command uses only the standard library. If your interpreter is named `python3` or `py`, substitute that name.

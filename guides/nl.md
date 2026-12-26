@@ -71,6 +71,8 @@ Een bericht van precies 30 ms wordt toegelaten. Deze gewijzigde foutproef toont 
 
 De [uitbreiding bij hoofdstuk 10](../extension/EDGE.md) sluit aan bij het doctoraatsonderzoek van Le Hoang Nguyen. Werkt een alarmdrempel die op twee transportbanden is afgesteld ook op een derde? Vergelijk die drempel met een lokaal gekalibreerde drempel. Tel de valse alarmen per uur normaal bedrijf met geldige meetgegevens. Verklaar de bijdragen van motorstroom en trillingen op seconde 1252. Ga na wanneer het systeem de storing op machine 0 mist.
 
+De [tweede oefening](../extension/EDGE.md#6-when-should-the-detector-adapt) sluit aan bij het doctoraatsonderzoek van Viet Hieu Tran. Waarom volgt er bij 1,910 A op seconde 1140 geen alarm en bij 1,810 A op seconde 1252 wel? Vergelijk de belasting en de trillingen. Wat moet je controleren voordat je het referentiemodel bijwerkt?
+
 ```sh
 python -m extension.edge_conveyors
 python -m extension.edge_conveyors --target 0

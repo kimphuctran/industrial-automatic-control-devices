@@ -71,6 +71,8 @@ Gói dữ liệu có tuổi đúng 30 ms vẫn hợp lệ. Phép thử thay đ�
 
 [Bài thực hành mở rộng chương 10](../extension/EDGE.md) xuất phát từ hướng nghiên cứu tiến sĩ của Le Hoang Nguyen. Ngưỡng cảnh báo hiệu chuẩn trên hai băng tải có dùng được cho băng tải thứ ba không? So sánh ngưỡng chuyển từ hai máy với ngưỡng hiệu chuẩn tại máy đích. Đếm số lần bắt đầu báo động giả trên mỗi giờ máy vận hành bình thường có dữ liệu hợp lệ. Giải thích đóng góp của dòng điện và độ rung ở giây thứ 1.252. Khi đổi sang máy số 0, trường hợp nào bỏ sót sự cố?
 
+[Tình huống thứ hai](../extension/EDGE.md#6-when-should-the-detector-adapt) gắn với nghiên cứu tiến sĩ của Viet Hieu Tran. Vì sao dòng điện 1,910 A ở giây thứ 1.140 không gây cảnh báo, nhưng 1,810 A ở giây thứ 1.252 lại gây cảnh báo? Hãy so sánh tải và độ rung, rồi giải thích cần kiểm tra gì trước khi cập nhật mô hình tham chiếu.
+
 ```sh
 python -m extension.edge_conveyors
 python -m extension.edge_conveyors --target 0

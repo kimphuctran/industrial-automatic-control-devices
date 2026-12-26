@@ -240,6 +240,8 @@ The two old frames at 54 and 55 s clear the persistence count. The fresh high re
 
 In [Which conveyor needs an inspection?](../extension/EDGE.md), students extend the motor-current experiment to three machines and ask whether an alarm threshold survives a change of equipment. They trace the alert to current and vibration, distinguish operating conditions from data faults and justify the next measurement. The case draws on Le Hoang Nguyen’s ongoing doctorate on human-centred edge AI for predictive maintenance. It includes a [Python simulation](../extension/edge_conveyors.py) and a separate protocol for the [published conveyor recordings](https://doi.org/10.57745/OHCU8G).
 
+A [second exercise](../extension/EDGE.md#6-when-should-the-detector-adapt) draws on Viet Hieu Tran’s doctoral research on explainable anomaly detection in manufacturing. Students examine two load changes on the same conveyor, decide when to keep the current reference model and identify what could be shared across machines in a lightweight federated learning system.
+
 ## 11. A process-control application: the rinse-water station
 
 **Learning question.** Can a stable tank level establish that the spray bar receives the required flow?
