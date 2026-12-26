@@ -32,6 +32,23 @@ class CalibrationTests(unittest.TestCase):
 
 
 class SequenceTests(unittest.TestCase):
+    def test_travel_feedback_observation_deadline(self):
+        for travel, success_state in [("EXTENDING", "RETRACTING"), ("RETRACTING", "READY")]:
+            for elapsed in (80, 81):
+                with self.subTest(travel=travel, elapsed_ms=elapsed):
+                    ctl = sequence.Diverter(timeout_ms=80)
+                    ctl.scan(sequence.Inputs(10, 10, reset=True))
+                    ctl.scan(sequence.Inputs(20, 20, start=True))
+                    ctl.scan(sequence.Inputs(30, 30, part=True))
+                    if travel == "RETRACTING":
+                        ctl.scan(sequence.Inputs(40, 40, home=False, extended=True))
+                    self.assertEqual(ctl.state, travel)
+                    now = ctl.entered_ms + elapsed
+                    ctl.scan(sequence.Inputs(now, now, home=travel == "RETRACTING",
+                                             extended=travel == "EXTENDING"))
+                    self.assertEqual(ctl.state, success_state if elapsed == 80 else "HOLD")
+                    self.assertEqual(ctl.reason, "" if elapsed == 80 else "travel_timeout")
+
     def test_jam_and_nominal_have_distinct_outcomes(self):
         nominal, healthy = sequence.run("nominal")
         jammed, jam = sequence.run("jam")

@@ -51,11 +51,12 @@ class Diverter:
             elif edge_part:
                 self.transition("EXTENDING", s.now_ms)
         elif self.state in ("EXTENDING", "RETRACTING"):
+            elapsed_ms = s.now_ms - self.entered_ms
             reached = s.extended if self.state == "EXTENDING" else s.home
-            if reached:
+            if reached and elapsed_ms <= self.timeout_ms:
                 next_state = "RETRACTING" if self.state == "EXTENDING" else "READY"
                 self.transition(next_state, s.now_ms)
-            elif s.now_ms - self.entered_ms >= self.timeout_ms:
+            elif elapsed_ms >= self.timeout_ms:
                 self.transition("HOLD", s.now_ms, "travel_timeout")
         self.last = s
         return self.state == "EXTENDING"
