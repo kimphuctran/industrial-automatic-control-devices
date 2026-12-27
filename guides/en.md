@@ -4,7 +4,7 @@
 
 ## Course history
 
-Kim Phuc Tran wrote the original manuscript in **2012** and taught *Industrial Automatic Control Devices* at Dong A University in Da Nang, Vietnam, in **2013**. He revised and completed the English edition in **2026**. The Python laboratories in this repository accompany that edition.
+From 2009 through August 2018, Kim Phuc Tran developed the teaching programme that preceded his appointment at ENSAIT in September 2018. Kim Phuc Tran wrote the original manuscript in **2012** and taught *Industrial Automatic Control Devices* at Dong A University in Da Nang, Vietnam, in **2013**. He revised and completed the English edition in **2026**. The Python laboratories in this repository accompany that edition.
 
 [English textbook](../textbook/Industrial_Automatic_Control_Devices.pdf) · [Illustrated course guide](../textbook/COURSE.md)
 
@@ -81,3 +81,9 @@ python -m extension.edge_conveyors --target 0
 ```
 
 The CSV files contain simulated values. Use the [three-testbed dataset](https://doi.org/10.57745/OHCU8G) for the separate research exercise.
+
+## Device atlas and industrial AI extensions
+
+The English edition has 13 chapters, four appendices and 29 figures. Choose two of the [35 device families](../atlas/devices.csv) and describe the independent check needed at each. Run `python atlas/replay.py` to reconstruct three decisions on one filter, then `python extension/industrial_ai.py --out results/industrial_ai` to compare two textile inspection rules by site. Connect the decision audit to threshold transfer across three machines. [Filter replay](../atlas/replay.py) · [Textile walkthrough](../extension/INDUSTRIAL_AI.md) · [Three-conveyor study](../extension/EDGE.md)
+
+[Search the offline atlas](../atlas/index.html)

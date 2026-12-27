@@ -1,0 +1,3 @@
+{"asset":"rinse-loop/filter-1","channel":"dp","instrument":"DPT-17","session":"boot-4","sequence":31,"t_sample_ms":950,"t_available_ms":965,"value":21.5,"unit":"kPa","absolute_error":0.5,"quality":"good","calibration":"DP-2026-A"}
+{"asset":"rinse-loop/filter-1","channel":"flow","instrument":"FT-2","session":"boot-2","sequence":101,"t_sample_ms":940,"t_available_ms":970,"value":0.75,"unit":"m3/h","absolute_error":0.015,"quality":"good","calibration":"F-2026-A"}
+{"asset":"rinse-loop/filter-1","channel":"dp","instrument":"DPT-17","session":"boot-4","sequence":32,"t_sample_ms":985,"t_available_ms":1018,"value":28.0,"unit":"kPa","absolute_error":0.5,"quality":"good","calibration":"DP-2026-A"}

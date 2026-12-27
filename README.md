@@ -2,15 +2,17 @@
 
 Kim Phuc Tran · Python laboratory companion to the English textbook.
 
-[Read the complete English textbook (PDF)](textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated chapters and appendices](textbook/COURSE.md)
+[Read the complete English textbook (PDF)](textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated chapters and appendices](textbook/COURSE.md) · [Download the editable LaTeX book](textbook/Industrial_Control_Devices_Springer_LaTeX.zip)
 
 ## Teaching and publication history
 
 | Year | Milestone |
 |---|---|
+| 2009–August 2018 | Kim Phuc Tran developed this teaching programme through work at Phan Chau Trinh University, Dong A University and Université Bretagne Sud. |
 | 2012 | Kim Phuc Tran wrote the original course manuscript for *Thiết bị điều khiển tự động công nghiệp* (Industrial Automatic Control Devices). |
 | 2013 | He taught the course at Dong A University in Da Nang, Vietnam. |
-| 2026 | He revised and completed the English textbook. The 12 chapters and two appendices include 24 figures, four Python laboratories and a virtual commissioning project. The English manuscript uses the Springer Nature monograph LaTeX style. |
+| September 2018 | He joined ENSAIT in France. |
+| 2026 | He revised and completed the English textbook. The 13 chapters and four appendices include 29 figures, four Python laboratories and a virtual commissioning project. The English manuscript uses the Springer Nature monograph LaTeX style. |
 
 [Teaching profile of Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
 
@@ -21,6 +23,8 @@ Follow a product through a simulated weighing conveyor. Convert a transmitter cu
 Chapter 9 follows a field measurement through IO-Link, OPC UA and MQTT/Sparkplug to the industrial data consumer. Its TSN example sizes an egress window and checks the physical timing budget. Appendix B examines PLC migration, standby transfer and historian recovery under load. [Read the IIoT section](textbook/COURSE.md#9-field-instrumentation-and-the-industrial-internet-of-things) · [Work through the PLC deployment exercises](textbook/COURSE.md#appendix-b-the-deployment-of-a-plc)
 
 The [standalone Appendix B deployment exercise](extension/README.md) simulates standby handover and telemetry backlog clearance with adjustable delays and rates.
+
+Chapter 13 replays what a maintenance adviser could know before a filter inspection. Appendix C maps 35 device families to the physical quantities, confounders and independent checks students can investigate. Appendix D compares two textile inspection rules across two sites and accounts for uncertain cases that exceed a review budget. [Chapter 13 replay](atlas/replay.py) · [Search the offline device atlas in four languages](atlas/index.html) · [Device inventory (CSV)](atlas/devices.csv) · [Textile decision audit](extension/industrial_ai.py) · [Textile exercise and baseline](extension/INDUSTRIAL_AI.md)
 
 ## Predictive maintenance on three PLC-controlled conveyors
 

@@ -4,7 +4,7 @@
 
 This English learning guide follows a carton from the first sensor transition to a verified sorting decision. A second case follows water through a rinse tank, control valve and spray bar. The two processes pose a recurring engineering question: which independently observed signal would establish that a requested action actually occurred?
 
-The original manuscript dates to 2012. Kim Phuc Tran taught the course at Dong A University in Da Nang, Vietnam, in 2013. He revised and completed the English textbook in 2026. The English manuscript is typeset in the Springer Nature monograph LaTeX style. Its twelve chapters and two appendices include 24 figures, connected instrumentation, model-based maintenance, virtual commissioning and PLC deployment. [Author’s teaching profile](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
+Kim Phuc Tran developed the foundations of this programme from 2009 through August 2018, before joining ENSAIT in September 2018. His earlier teaching included engineering mathematics and automation at Phan Chau Trinh University and Dong A University, and Python and machine learning at Université Bretagne Sud. The original course manuscript dates to 2012. Kim Phuc Tran taught the course at Dong A University in Da Nang, Vietnam, in 2013. He revised and completed the English textbook in 2026. The English manuscript is typeset in the Springer Nature monograph LaTeX style. Its 13 chapters and four appendices include 29 figures, a 35-family device atlas, and student investigations in connected instrumentation, maintenance, PLC deployment and industrial AI. [Author’s teaching profile](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
 
 [Read the complete English textbook (PDF)](Industrial_Automatic_Control_Devices.pdf) · [Run the Python practicals](../README.md)
 
@@ -288,6 +288,24 @@ In the 40 ms age challenge the third item's extension is interrupted at 4,210 ms
 
 </details>
 
+## 13. From a field measurement to an industrial AI decision
+
+**Learning question.** A pressure transmitter observed a high pressure drop before an operator reviewed the filter. Had that observation actually reached the operator by the review time?
+
+The filter, installed instruments, observation and review have separate identities. A pressure reading acquires meaning only with the flow, calibration and source time against which the rule evaluates it. A historian viewed the next morning also contains messages that were still in transit during the decision. Reconstruct the consumer's information at each review time.
+
+![Changes in the admissible pressure-residual interval across three filter reviews](figures/decision_review.png)
+
+*Figure 13.1. At 1,000 ms the complete pressure residual interval lies below the 5 kPa inspection threshold. At 1,040 ms a later-arriving observation places the interval above the threshold. At 1,100 ms evidence is too old for this rule.*
+
+**Exercise.** Run `python atlas/replay.py` from the repository root. Read each line of the output together with the original event record. Record the two pressure intervals, then explain the third verdict. In a separate copy of the JSONL, change the availability time of the high-pressure observation and test whether the same sequence of reviews results. Use the script's `--events` option for the copy. [Replay script](../atlas/replay.py) · [Original event records](../atlas/filter_events.jsonl)
+
+<details>
+<summary>Check the review sequence</summary>
+
+The original trace first gives 0.192–2.792 kPa and continues monitoring. The next interval, 6.692–9.292 kPa, triggers a request to schedule inspection. The third review requests fresh evidence. The first operator did not have the high reading when the initial decision was made. A request to inspect still needs an independent finding before it can count as a confirmed physical restriction.
+</details>
+
 ## Appendix A. Engineering reference and teaching plan
 
 Use the glossary and formula sheet to check signal meanings and units. The twelve-week plan pairs field-device selection with trace analysis and ends with a commissioning dossier. In the dossier, give every acceptance requirement an observable outcome, a time origin and an independent means of checking the result.
@@ -321,3 +339,47 @@ The next command is applied 19 ms after failure and 22 ms after the preceding ou
 
 Live generation is 10,240 bytes/s. The outage creates 9,216,000 bytes and the reserved buffer is 11,520,000 bytes before filesystem and protocol overhead. The net clearance rate is 20,480 bytes/s, so clearance takes 450 s. The sample's acquisition time remains relevant to its original batch, while the current decision must respect its own much shorter freshness limit.
 </details>
+
+## Appendix C. A device atlas for industrial automation
+
+**Learning question.** Which instrument makes the quantity needed for a decision observable, and which change could make its reading misleading? The atlas covers 35 device families. For each, the accompanying inventory lists the quantity or action, feedback, interface, a confounding factor, an independent check and an industrial AI question. [Search the device atlas in four languages](../atlas/index.html) · [Device inventory (CSV)](../atlas/devices.csv)
+
+![Line-scan imaging across a moving textile web and encoder-controlled sampling along its travel](figures/atlas_web_geometry.png)
+
+*Figure C.1. The sensor samples across the cloth width. Encoder travel sets the along-web row spacing; speed and exposure determine motion blur.*
+
+![Transverse tool force and its moment about a robot-wrist sensor](figures/atlas_tool_wrench.png)
+
+*Figure C.2. Applying the same force at a different distance from the sensor changes the reported moment. Record the tool frame and contact location before comparing fixtures.*
+
+![A third-order vibration component and a fixed 60 Hz component at different shaft speeds](figures/atlas_orders.png)
+
+*Figure C.3. A speed-dependent third-order component coincides with a fixed 60 Hz tone at 1,200 rpm. A second speed separates these explanations.*
+
+**Exercise.** Select an encoder and a line camera for a web moving at 1.2 m/s. Specify the row rate for 0.20 mm pitch and the maximum exposure for 0.10 mm motion blur. Next choose a second speed observation to distinguish the two explanations for the 60 Hz peak. Explain why readings at a single speed are insufficient.
+
+<details>
+<summary>Check the two measurement designs</summary>
+
+The line camera needs 6,000 rows/s. The exposure must be at most about 83 µs, even though the row period is about 167 µs. At 1,500 rpm a third-order component moves to 75 Hz, while a fixed external tone stays at 60 Hz. In the optical case test contrast on the darkest fabric; in the vibration case check the shaft reference and the sensor mounting.
+</details>
+
+## Appendix D. Industrial AI at the edge
+
+**Learning question.** A new roll-classification procedure reduces errors across two sites combined. Should both sites use it?
+
+The binary threshold is 200 g/m². The optical incumbent and the mass-based candidate face the same eligible rolls. A third advisory rule propagates uncertainty in mass and cut area; ambiguous cases consume a finite review budget or remain pending. A precise measurement of a small swatch still leaves open whether the swatch represents the full roll.
+
+![Three textile measurement intervals and counts of paired decisions improved or newly wrong at each site](figures/industrial_ai_textile.png)
+
+*Figure D.1. Swatch A03 crosses the decision threshold. In the full paired audit the candidate corrects four earlier errors but introduces three new ones, including two at site B.*
+
+**Exercise.** Run `python extension/industrial_ai.py --out results/industrial_ai`. Recompute the interval for 2.02 ± 0.02 g on 100 ± 1 cm². Compare site A and site B on their eligible rolls, then set the per-site `--review-budget` to zero in a separate run. Distinguish fewer requested reviews from fewer classification errors. [Python experiment](../extension/industrial_ai.py) · [Walkthrough in four languages](../extension/INDUSTRIAL_AI.md)
+
+<details>
+<summary>Check the textile audit</summary>
+
+The interval is about 198.02–206.06 g/m². The point candidate changes old error counts from 4/10 to 1/10 at A and from 0/5 to 2/5 at B. With the default one review slot per site the guarded adviser makes ten automatic recommendations, requests two reviews, leaves three pending and marks two unavailable. Removing both slots leaves five pending. The programme assigns no outcome to a review it has merely requested.
+</details>
+
+Transfer the question to monitoring equipment. In the three-conveyor study, compare a locally calibrated threshold with one transferred from two other machines on the same target replay. A smaller pooled false-alarm count cannot establish improvement at every machine. Identify one acquisition or operating difference that a technician can check before changing the local baseline. [Three-conveyor study, simulator and research dataset](../extension/EDGE.md)

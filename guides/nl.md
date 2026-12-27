@@ -4,7 +4,7 @@
 
 ## Geschiedenis van het vak
 
-Kim Phuc Tran schreef het oorspronkelijke manuscript in **2012** en doceerde het vak in **2013** aan Dong A University in Da Nang, Vietnam. In **2026** heeft hij de Engelstalige editie van het leerboek herzien en voltooid. De Pythonpractica in deze repository horen bij die editie.
+Van 2009 tot en met augustus 2018 ontwikkelde Kim Phuc Tran dit onderwijsprogramma. In september 2018 trad hij in dienst bij ENSAIT. Kim Phuc Tran schreef het oorspronkelijke manuscript in **2012** en doceerde het vak in **2013** aan Dong A University in Da Nang, Vietnam. In **2026** heeft hij de Engelstalige editie van het leerboek herzien en voltooid. De Pythonpractica in deze repository horen bij die editie.
 
 [Engelstalig leerboek](../textbook/Industrial_Automatic_Control_Devices.pdf) · [Geïllustreerde studiegids in het Engels](../textbook/COURSE.md)
 
@@ -79,3 +79,9 @@ python -m extension.edge_conveyors --target 0
 ```
 
 De CSV-bestanden bevatten gesimuleerde waarden. Gebruik de [meetgegevens van de drie proefopstellingen](https://doi.org/10.57745/OHCU8G) voor de afzonderlijke onderzoeksopdracht.
+
+## Apparatenatlas en practica industriële AI
+
+De Engelse editie telt 13 hoofdstukken, vier bijlagen en 29 figuren. Kies twee instrumenten uit de [inventaris van 35 apparaatfamilies](../atlas/devices.csv) en stel voor elk een onafhankelijke controle voor. Voer `python atlas/replay.py` uit om de filterbeslissingen te reconstrueren. Vergelijk vervolgens met `python extension/industrial_ai.py --out results/industrial_ai` de fouten in textielrollen per vestiging. [Filterproef](../atlas/replay.py) · [Textielpracticum](../extension/INDUSTRIAL_AI.md) · [Onderzoek met drie transportbanden](../extension/EDGE.md)
+
+[Zoeken in de offline atlas](../atlas/index.html)

@@ -4,7 +4,7 @@
 
 ## Lịch sử giảng dạy và biên soạn
 
-Kim Phuc Tran biên soạn bản thảo học phần *Thiết bị điều khiển tự động công nghiệp* năm **2012** và giảng dạy học phần tại Đại học Đông Á, Đà Nẵng, năm **2013**. Năm **2026**, tác giả hiệu đính và hoàn thiện giáo trình tiếng Anh. Các bài thực hành Python trong kho mã này đi kèm ấn bản năm 2026.
+Từ năm 2009 đến hết tháng 8/2018, Kim Phuc Tran phát triển chương trình giảng dạy này trước khi gia nhập ENSAIT vào tháng 9/2018. Kim Phuc Tran biên soạn bản thảo học phần *Thiết bị điều khiển tự động công nghiệp* năm **2012** và giảng dạy học phần tại Đại học Đông Á, Đà Nẵng, năm **2013**. Năm **2026**, tác giả hiệu đính và hoàn thiện giáo trình tiếng Anh. Các bài thực hành Python trong kho mã này đi kèm ấn bản năm 2026.
 
 [Giáo trình tiếng Anh](../textbook/Industrial_Automatic_Control_Devices.pdf) · [Hướng dẫn minh họa bằng tiếng Anh](../textbook/COURSE.md)
 
@@ -79,3 +79,9 @@ python -m extension.edge_conveyors --target 0
 ```
 
 Các tệp CSV do chương trình tạo ra chứa dữ liệu mô phỏng. Dùng [bộ dữ liệu thực nghiệm của ba hệ thống băng tải](https://doi.org/10.57745/OHCU8G) cho bài tập nghiên cứu riêng.
+
+## Danh mục thiết bị và bài thực hành AI công nghiệp
+
+Ấn bản tiếng Anh gồm 13 chương, bốn phụ lục và 29 hình. Chọn hai thiết bị trong [danh mục 35 nhóm](../atlas/devices.csv) và đề xuất một phép kiểm tra độc lập cho mỗi thiết bị. Chạy `python atlas/replay.py` để dựng lại quyết định về bộ lọc tại ba thời điểm. Sau đó chạy `python extension/industrial_ai.py --out results/industrial_ai` và so sánh sai số phân loại cuộn vải tại từng cơ sở. [Mã bài toán bộ lọc](../atlas/replay.py) · [Bài thực hành kiểm vải](../extension/INDUSTRIAL_AI.md) · [Nghiên cứu ba băng tải](../extension/EDGE.md)
+
+[Tra cứu danh mục ngoại tuyến](../atlas/index.html)

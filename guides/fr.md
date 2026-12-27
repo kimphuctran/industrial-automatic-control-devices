@@ -4,7 +4,7 @@
 
 ## Historique du cours
 
-Kim Phuc Tran a rédigé le manuscrit initial en **2012** et a enseigné ce cours à l’Université Dong A, à Da Nang, au Vietnam, en **2013**. En **2026**, il a révisé et achevé l’édition anglaise du manuel. Les travaux pratiques en Python accompagnent cette édition.
+De 2009 à août 2018, Kim Phuc Tran a développé ce programme d’enseignement avant de rejoindre l’ENSAIT en septembre 2018. Kim Phuc Tran a rédigé le manuscrit initial en **2012** et a enseigné ce cours à l’Université Dong A, à Da Nang, au Vietnam, en **2013**. En **2026**, il a révisé et achevé l’édition anglaise du manuel. Les travaux pratiques en Python accompagnent cette édition.
 
 [Manuel en anglais](../textbook/Industrial_Automatic_Control_Devices.pdf) · [Guide illustré en anglais](../textbook/COURSE.md)
 
@@ -79,3 +79,9 @@ python -m extension.edge_conveyors --target 0
 ```
 
 Les fichiers CSV contiennent des données simulées. Utilisez les [mesures des trois bancs d’essai](https://doi.org/10.57745/OHCU8G) pour le travail de recherche distinct.
+
+## Atlas des dispositifs et exercices d’IA industrielle
+
+L’édition anglaise comprend 13 chapitres, quatre annexes et 29 figures. Choisir deux instruments dans l’[inventaire des 35 familles](../atlas/devices.csv) et préciser une vérification indépendante pour chacun. Exécuter `python atlas/replay.py` pour retrouver les décisions sur le filtre, puis `python extension/industrial_ai.py --out results/industrial_ai` pour comparer les erreurs sur les rouleaux dans chaque atelier. [Rejeu du filtre](../atlas/replay.py) · [Exercice textile](../extension/INDUSTRIAL_AI.md) · [Étude des trois convoyeurs](../extension/EDGE.md)
+
+[Rechercher dans l’atlas hors ligne](../atlas/index.html)
