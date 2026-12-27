@@ -2,7 +2,7 @@
 
 Kim Phuc Tran · Python laboratory companion to the English textbook.
 
-[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@dc326ff8c937d3584f1faab932a71b7a39eec3e1/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/dc326ff8c937d3584f1faab932a71b7a39eec3e1/textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated chapters and appendices](textbook/COURSE.md) · [Download the editable LaTeX book](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/dc326ff8c937d3584f1faab932a71b7a39eec3e1/textbook/Industrial_Control_Devices_Springer_LaTeX.zip)
+[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@6a87136901ebedf9f6beaa8f08dcc0ddd7768f98/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/6a87136901ebedf9f6beaa8f08dcc0ddd7768f98/textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated chapters and appendices](textbook/COURSE.md) · [Download the editable LaTeX book](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/6a87136901ebedf9f6beaa8f08dcc0ddd7768f98/textbook/Industrial_Control_Devices_Springer_LaTeX.zip)
 
 ## Teaching and publication history
 
@@ -13,7 +13,7 @@ Kim Phuc Tran · Python laboratory companion to the English textbook.
 | 2013 | He taught the course at Dong A University in Da Nang, Vietnam. |
 | 2014–2018 | He edited and completed the core teaching materials. |
 | September 2018 | He joined ENSAIT in France. |
-| 2026 | He gave the English text its final editorial polish, updated selected material to reflect current knowledge and released it publicly. The connected-device and industrial AI examples belong to this edition. The 13 chapters and four appendices include 29 figures, four Python laboratories and a virtual commissioning project. The English manuscript uses the Springer Nature monograph LaTeX style. |
+| 2026 | He gave the English text its final editorial polish, updated selected material to reflect current knowledge and released it publicly. The connected-device and industrial AI examples belong to this edition. The 13 chapters and four appendices include 29 figures, four Python laboratories and a virtual commissioning project. The 150-page English edition uses the Springer Nature `SNmono` LaTeX class, with the same 170 × 244 mm trim as the other pre-ENSAIT course books. |
 
 [Teaching profile of Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
 
