@@ -4,7 +4,7 @@
 
 ## Course history
 
-From 2009 through August 2018, Kim Phuc Tran developed the teaching programme that preceded his appointment at ENSAIT in September 2018. Kim Phuc Tran wrote the original manuscript in **2012** and taught *Industrial Automatic Control Devices* at Dong A University in Da Nang, Vietnam, in **2013**. He revised and completed the English edition in **2026**. The Python laboratories in this repository accompany that edition.
+From 2009 through August 2018, Kim Phuc Tran developed the teaching programme that preceded his appointment at ENSAIT in September 2018. Kim Phuc Tran wrote the original manuscript in **2012** and taught *Industrial Automatic Control Devices* at Dong A University in Da Nang, Vietnam, in **2013**. He edited and completed the core teaching materials in **2014–2018**. In **2026** he gave the English text its final editorial polish, updated selected material to reflect current knowledge and released the edition publicly. The connected-device and industrial AI examples belong to the public edition. The Python laboratories in this repository accompany that edition.
 
 [Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@master/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://github.com/kimphuctran/industrial-automatic-control-devices/raw/refs/heads/master/textbook/Industrial_Automatic_Control_Devices.pdf) · [Illustrated course guide](../textbook/COURSE.md)
 

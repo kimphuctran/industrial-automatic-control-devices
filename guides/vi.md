@@ -4,7 +4,7 @@
 
 ## Lịch sử giảng dạy và biên soạn
 
-Từ năm 2009 đến hết tháng 8/2018, Kim Phuc Tran phát triển chương trình giảng dạy này trước khi gia nhập ENSAIT vào tháng 9/2018. Kim Phuc Tran biên soạn bản thảo học phần *Thiết bị điều khiển tự động công nghiệp* năm **2012** và giảng dạy học phần tại Đại học Đông Á, Đà Nẵng, năm **2013**. Năm **2026**, tác giả hiệu đính và hoàn thiện giáo trình tiếng Anh. Các bài thực hành Python trong kho mã này đi kèm ấn bản năm 2026.
+Từ năm 2009 đến hết tháng 8/2018, Kim Phuc Tran phát triển chương trình giảng dạy này trước khi gia nhập ENSAIT vào tháng 9/2018. Kim Phuc Tran biên soạn bản thảo học phần *Thiết bị điều khiển tự động công nghiệp* năm **2012** và giảng dạy học phần tại Đại học Đông Á, Đà Nẵng, năm **2013**. Trong giai đoạn **2014–2018**, tác giả biên tập và hoàn thiện học liệu cốt lõi. Năm **2026**, tác giả trau chuốt bản tiếng Anh lần cuối, cập nhật chọn lọc theo tri thức hiện nay và công bố rộng rãi giáo trình. Các ví dụ về thiết bị kết nối và AI công nghiệp thuộc ấn bản công bố này. Các bài thực hành Python trong kho mã này đi kèm ấn bản năm 2026.
 
 [Đọc giáo trình tiếng Anh trực tuyến](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@master/textbook/Industrial_Automatic_Control_Devices.pdf) · [Tải bản PDF](https://github.com/kimphuctran/industrial-automatic-control-devices/raw/refs/heads/master/textbook/Industrial_Automatic_Control_Devices.pdf) · [Hướng dẫn minh họa bằng tiếng Anh](../textbook/COURSE.md)
 

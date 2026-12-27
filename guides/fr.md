@@ -4,7 +4,7 @@
 
 ## Historique du cours
 
-De 2009 à août 2018, Kim Phuc Tran a développé ce programme d’enseignement avant de rejoindre l’ENSAIT en septembre 2018. Kim Phuc Tran a rédigé le manuscrit initial en **2012** et a enseigné ce cours à l’Université Dong A, à Da Nang, au Vietnam, en **2013**. En **2026**, il a révisé et achevé l’édition anglaise du manuel. Les travaux pratiques en Python accompagnent cette édition.
+De 2009 à août 2018, Kim Phuc Tran a développé ce programme d’enseignement avant de rejoindre l’ENSAIT en septembre 2018. Kim Phuc Tran a rédigé le manuscrit initial en **2012** et a enseigné ce cours à l’Université Dong A, à Da Nang, au Vietnam, en **2013**. Entre **2014 et 2018**, il a révisé et achevé les supports fondamentaux du cours. En **2026**, il a apporté les dernières retouches éditoriales au texte anglais, actualisé certains contenus à la lumière des connaissances actuelles et rendu cette édition publique. Les exemples sur les équipements connectés et l’IA industrielle relèvent de cette édition. Les travaux pratiques en Python accompagnent cette édition.
 
 [Lire le manuel en anglais](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@master/textbook/Industrial_Automatic_Control_Devices.pdf) · [Télécharger le PDF](https://github.com/kimphuctran/industrial-automatic-control-devices/raw/refs/heads/master/textbook/Industrial_Automatic_Control_Devices.pdf) · [Guide illustré en anglais](../textbook/COURSE.md)
 

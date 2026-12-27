@@ -4,7 +4,7 @@
 
 ## Geschiedenis van het vak
 
-Van 2009 tot en met augustus 2018 ontwikkelde Kim Phuc Tran dit onderwijsprogramma. In september 2018 trad hij in dienst bij ENSAIT. Kim Phuc Tran schreef het oorspronkelijke manuscript in **2012** en doceerde het vak in **2013** aan Dong A University in Da Nang, Vietnam. In **2026** heeft hij de Engelstalige editie van het leerboek herzien en voltooid. De Pythonpractica in deze repository horen bij die editie.
+Van 2009 tot en met augustus 2018 ontwikkelde Kim Phuc Tran dit onderwijsprogramma. In september 2018 trad hij in dienst bij ENSAIT. Kim Phuc Tran schreef het oorspronkelijke manuscript in **2012** en doceerde het vak in **2013** aan Dong A University in Da Nang, Vietnam. In **2014–2018** heeft hij het kernmateriaal voor dit vak geredigeerd en voltooid. In **2026** verzorgde hij de eindredactie van de Engelse tekst, werkte hij bepaalde onderdelen bij op basis van de huidige kennis en maakte hij het boek openbaar. De voorbeelden van verbonden apparatuur en industriële AI horen bij deze editie. De Pythonpractica in deze repository horen bij die editie.
 
 [Lees het Engelstalige leerboek online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@master/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download de pdf](https://github.com/kimphuctran/industrial-automatic-control-devices/raw/refs/heads/master/textbook/Industrial_Automatic_Control_Devices.pdf) · [Geïllustreerde studiegids in het Engels](../textbook/COURSE.md)
 

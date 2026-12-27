@@ -11,8 +11,9 @@ Kim Phuc Tran · Python laboratory companion to the English textbook.
 | 2009–August 2018 | Kim Phuc Tran developed this teaching programme through work at Phan Chau Trinh University, Dong A University and Université Bretagne Sud. |
 | 2012 | Kim Phuc Tran wrote the original course manuscript for *Thiết bị điều khiển tự động công nghiệp* (Industrial Automatic Control Devices). |
 | 2013 | He taught the course at Dong A University in Da Nang, Vietnam. |
+| 2014–2018 | He edited and completed the core teaching materials. |
 | September 2018 | He joined ENSAIT in France. |
-| 2026 | He revised and completed the English textbook. The 13 chapters and four appendices include 29 figures, four Python laboratories and a virtual commissioning project. The English manuscript uses the Springer Nature monograph LaTeX style. |
+| 2026 | He gave the English text its final editorial polish, updated selected material to reflect current knowledge and released it publicly. The connected-device and industrial AI examples belong to this edition. The 13 chapters and four appendices include 29 figures, four Python laboratories and a virtual commissioning project. The English manuscript uses the Springer Nature monograph LaTeX style. |
 
 [Teaching profile of Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
 
