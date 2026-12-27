@@ -2,7 +2,7 @@
 
 Kim Phuc Tran · Python laboratory companion to the English textbook.
 
-[Read the complete English textbook (PDF)](textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated chapters and appendices](textbook/COURSE.md) · [Download the editable LaTeX book](textbook/Industrial_Control_Devices_Springer_LaTeX.zip)
+[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@master/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://github.com/kimphuctran/industrial-automatic-control-devices/raw/refs/heads/master/textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated chapters and appendices](textbook/COURSE.md) · [Download the editable LaTeX book](textbook/Industrial_Control_Devices_Springer_LaTeX.zip)
 
 ## Teaching and publication history
 

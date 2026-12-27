@@ -6,7 +6,7 @@
 
 Van 2009 tot en met augustus 2018 ontwikkelde Kim Phuc Tran dit onderwijsprogramma. In september 2018 trad hij in dienst bij ENSAIT. Kim Phuc Tran schreef het oorspronkelijke manuscript in **2012** en doceerde het vak in **2013** aan Dong A University in Da Nang, Vietnam. In **2026** heeft hij de Engelstalige editie van het leerboek herzien en voltooid. De Pythonpractica in deze repository horen bij die editie.
 
-[Engelstalig leerboek](../textbook/Industrial_Automatic_Control_Devices.pdf) · [Geïllustreerde studiegids in het Engels](../textbook/COURSE.md)
+[Lees het Engelstalige leerboek online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@master/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download de pdf](https://github.com/kimphuctran/industrial-automatic-control-devices/raw/refs/heads/master/textbook/Industrial_Automatic_Control_Devices.pdf) · [Geïllustreerde studiegids in het Engels](../textbook/COURSE.md)
 
 Voer vanuit de hoofdmap `python -m device_labs all --out results` uit. Open de CSV-bestanden en `results/summary.json`. De CSV-bestanden gebruiken een komma als veldscheidingsteken en een punt als decimaalteken. Lever per proef een gemarkeerd fragment van de meetgegevens, een voorspelling, de uitkomst van een gewijzigde proef en een beperking van de meting in. De toleranties en tijden zijn specificaties voor deze simulatie.
 
