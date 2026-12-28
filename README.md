@@ -2,18 +2,28 @@
 
 Kim Phuc Tran · Python laboratory companion to the English textbook.
 
-[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@88bcd8e923042c61450821467de894161f706aa1/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/88bcd8e923042c61450821467de894161f706aa1/textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated chapters and appendices](textbook/COURSE.md) · [Download the editable LaTeX book](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/88bcd8e923042c61450821467de894161f706aa1/textbook/Industrial_Control_Devices_Springer_LaTeX.zip)
+[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@e6bf390d1c63c321bc66f21769a5a938e6132efc/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/e6bf390d1c63c321bc66f21769a5a938e6132efc/textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated chapters and appendices](textbook/COURSE.md) · [Download the editable LaTeX book](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/e6bf390d1c63c321bc66f21769a5a938e6132efc/textbook/Industrial_Control_Devices_Springer_LaTeX.zip)
 
-## Teaching and publication history
+## Teaching
+
+From 2009 to 2018, I taught the following courses at Phan Chau Trinh University (PCT) and Dong A University (UDA).
+
+- Engineering Mathematics
+- Circuit Theory
+- Automatic Control Theory
+- Industrial Automatic Control Devices
+- Digital Signal Processing and Telecommunications (including information theory)
+
+## Textbook history
 
 | Year | Milestone |
 |---|---|
-| 2009–August 2018 | Kim Phuc Tran developed this teaching programme through work at Phan Chau Trinh University, Dong A University and Université Bretagne Sud. |
-| 2012 | Kim Phuc Tran wrote the original course manuscript for *Thiết bị điều khiển tự động công nghiệp* (Industrial Automatic Control Devices). |
-| 2013 | He taught the course at Dong A University in Da Nang, Vietnam. |
-| 2014–2018 | He edited and completed the core teaching materials. |
-| September 2018 | He joined ENSAIT in France. |
-| 2026 | He gave the English text its final editorial polish, updated selected material to reflect current knowledge and released it publicly. The connected-device and industrial AI examples belong to this edition. The 13 chapters and four appendices include 29 figures, four Python laboratories and a virtual commissioning project. The 155-page English edition uses the Springer Nature `SNmono` LaTeX class, with the same 170 × 244 mm trim as the other pre-ENSAIT course books. |
+| 2012 | I wrote the first draft of *Thiết bị điều khiển tự động công nghiệp* (Industrial Automatic Control Devices). |
+| 2013 | I taught the course. |
+| 2014–2018 | I revised and completed the core teaching materials. |
+| 2026 | I updated the examples and references, edited the English text and published this edition. |
+
+The 155-page English edition includes a survey of connected devices and new industrial AI exercises. Its 13 chapters and four appendices contain 29 figures, four Python laboratories and a virtual commissioning project. The book uses the Springer Nature `SNmono` LaTeX class and measures 170 × 244 mm.
 
 [Teaching profile of Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
 
