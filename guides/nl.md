@@ -6,7 +6,7 @@
 
 Kim Phuc Tran schreef de eerste versie van het leerboek in **2012** en doceerde het vak in **2013**. Van **2014 tot en met 2018** herzag en voltooide hij het lesmateriaal. In **2026** werkte hij de voorbeelden en literatuurverwijzingen bij, redigeerde hij de Engelse tekst en publiceerde hij deze editie. Nieuw in deze editie zijn het overzicht van verbonden apparatuur en de oefeningen over industriële AI. Deze repository bevat de bijbehorende Pythonpractica.
 
-[Lees het Engelstalige leerboek online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@e6bf390d1c63c321bc66f21769a5a938e6132efc/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download de pdf](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/e6bf390d1c63c321bc66f21769a5a938e6132efc/textbook/Industrial_Automatic_Control_Devices.pdf) · [Geïllustreerde studiegids in het Engels](../textbook/COURSE.md)
+[Lees het Engelstalige leerboek online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download de pdf](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Geïllustreerde studiegids in het Engels](../textbook/COURSE.md)
 
 Voer vanuit de hoofdmap `python -m device_labs all --out results` uit. Open de CSV-bestanden en `results/summary.json`. De CSV-bestanden gebruiken een komma als veldscheidingsteken en een punt als decimaalteken. Lever per proef een gemarkeerd fragment van de meetgegevens, een voorspelling, de uitkomst van een gewijzigde proef en een beperking van de meting in. De toleranties en tijden zijn specificaties voor deze simulatie.
 
@@ -82,6 +82,8 @@ De CSV-bestanden bevatten gesimuleerde waarden. Gebruik de [meetgegevens van de 
 
 ## Apparatenatlas en practica industriële AI
 
-De Engelse editie telt 13 hoofdstukken, vier bijlagen en 29 figuren. Kies twee instrumenten uit de [inventaris van 35 apparaatfamilies](../atlas/devices.csv) en stel voor elk een onafhankelijke controle voor. Voer `python atlas/replay.py` uit om de filterbeslissingen te reconstrueren. Vergelijk vervolgens met `python extension/industrial_ai.py --out results/industrial_ai` de fouten in textielrollen per vestiging. [Filterproef](../atlas/replay.py) · [Textielpracticum](../extension/INDUSTRIAL_AI.md) · [Onderzoek met drie transportbanden](../extension/EDGE.md)
+De Engelse editie telt 13 hoofdstukken, vier bijlagen en 30 figuren. Kies twee instrumenten uit de [inventaris van 35 apparaatfamilies](../atlas/devices.csv) en stel voor elk een onafhankelijke controle voor. Voer `python atlas/replay.py` uit om de filterbeslissingen te reconstrueren. Vergelijk vervolgens met `python extension/industrial_ai.py --out results/industrial_ai` de fouten in textielrollen per vestiging. [Filterproef](../atlas/replay.py) · [Textielpracticum](../extension/INDUSTRIAL_AI.md) · [Onderzoek met drie transportbanden](../extension/EDGE.md)
 
 [Zoeken in de offline atlas](../atlas/index.html)
+
+[Cameragestuurd grijpen: kalibratie, bandverplaatsing en sluittijd](../extension/VISION_PICK.md)

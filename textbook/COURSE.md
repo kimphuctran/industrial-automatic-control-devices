@@ -4,9 +4,9 @@
 
 This English learning guide follows a carton from the first sensor transition to a verified sorting decision. A second case follows water through a rinse tank, control valve and spray bar. The two processes pose a recurring engineering question: which independently observed signal would establish that a requested action actually occurred?
 
-Kim Phuc Tran wrote the first draft in 2012 and taught the course in 2013. He revised and completed the core teaching materials between 2014 and 2018. In 2026, he updated the examples and references, edited the English text and published this edition. The survey of connected devices and the industrial AI exercises are new to the 2026 edition. The English manuscript is typeset in the Springer Nature monograph LaTeX style. Its 13 chapters and four appendices include 29 figures, a 35-family device atlas, and student investigations in connected instrumentation, maintenance, PLC deployment and industrial AI. [Author’s teaching profile](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
+Kim Phuc Tran wrote the first draft in 2012 and taught the course in 2013. He revised and completed the core teaching materials between 2014 and 2018. In 2026, he updated the examples and references, edited the English text and published this edition. The survey of connected devices and the industrial AI exercises are new to the 2026 edition. The English manuscript is typeset in the Springer Nature monograph LaTeX style. Its 13 chapters and four appendices include 30 figures, a 35-family device atlas, and student investigations in connected instrumentation, maintenance, PLC deployment and industrial AI. [Author’s teaching profile](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
 
-[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@e6bf390d1c63c321bc66f21769a5a938e6132efc/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/e6bf390d1c63c321bc66f21769a5a938e6132efc/textbook/Industrial_Automatic_Control_Devices.pdf) · [Run the Python practicals](../README.md)
+[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Run the Python practicals](../README.md)
 
 Work through each question before opening the checkpoint. Diagrams in the device chapters describe the example stated in their captions. The laboratory traces are deterministic records of separate, identified simulations. Typical deliverables are a marked-up signal path, a short calculation with units and an observation that could overturn the proposed diagnosis.
 
@@ -136,6 +136,16 @@ The sampled bit is low, the latch is set, and the counter reads two. Now move on
 </details>
 
 **Computer architecture exercise.** Decode the bytes B3 33 as an unsigned big-endian word. Follow the frame through the interface, DMA buffer, input image and CPU registers. Move its arrival from 16 to 21 ms and determine whether the 20 ms task can use it. [Run the experiment](../extension/SENSOR_TO_CPU.md).
+
+### A camera locates the part. Why does the gripper miss?
+
+A flat textile swatch moves 21 mm between exposure and jaw closure. A camera with a +2 mm static offset reports 102 mm at exposure. At closure the part is at 121 mm. First calculate the signed error for an uncompensated pick. Then compare a timing-only prediction with one that also uses the static calibration. Use a stationary trial and two belt speeds to test which explanations survive.
+
+![Positions relative to the exposure position for three command strategies](figures/camera_pick.png)
+
+*Figure 5.4. The shaded band marks the simulated longitudinal pick tolerance. A hit within this band still requires checks on tool orientation, depth and closure.*
+
+[Run the Python replay, change speed or acceleration, and test the error bound](../extension/VISION_PICK.md).
 
 ## 6. Sequencing a pneumatic diverter
 
