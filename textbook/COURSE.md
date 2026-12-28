@@ -6,7 +6,7 @@ This English learning guide follows a carton from the first sensor transition to
 
 Kim Phuc Tran developed the foundations of this programme from 2009 through August 2018, before joining ENSAIT in September 2018. His earlier teaching included engineering mathematics and automation at Phan Chau Trinh University and Dong A University, and Python and machine learning at Université Bretagne Sud. The original course manuscript dates to 2012. Kim Phuc Tran taught the course at Dong A University in Da Nang, Vietnam, in 2013. He edited and completed the core teaching materials in 2014–2018. In 2026 he gave the English text its final editorial polish, updated selected material to reflect current knowledge and released the textbook publicly. The connected-device survey and industrial AI research exercises belong to the public edition. The English manuscript is typeset in the Springer Nature monograph LaTeX style. Its 13 chapters and four appendices include 29 figures, a 35-family device atlas, and student investigations in connected instrumentation, maintenance, PLC deployment and industrial AI. [Author’s teaching profile](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
 
-[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@6a87136901ebedf9f6beaa8f08dcc0ddd7768f98/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/6a87136901ebedf9f6beaa8f08dcc0ddd7768f98/textbook/Industrial_Automatic_Control_Devices.pdf) · [Run the Python practicals](../README.md)
+[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@88bcd8e923042c61450821467de894161f706aa1/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/88bcd8e923042c61450821467de894161f706aa1/textbook/Industrial_Automatic_Control_Devices.pdf) · [Run the Python practicals](../README.md)
 
 Work through each question before opening the checkpoint. Diagrams in the device chapters describe the example stated in their captions. The laboratory traces are deterministic records of separate, identified simulations. Typical deliverables are a marked-up signal path, a short calculation with units and an observation that could overturn the proposed diagnosis.
 
@@ -55,6 +55,8 @@ The duration of an optical pulse depends on target length and speed. Sensor elec
 There are 2,000 increments per revolution, or 0.10 mm per increment. The belt estimate is 24.5 mm in 50 ms, 490 mm/s and 4,900 increments/s. A separate observation of product travel is needed to detect a carton sliding relative to the roller.
 
 </details>
+
+**Measurement exercise.** Two 0.8 Ω leads introduce about 4.16 °C of apparent temperature in the linearized two-wire Pt100 example. Compare three- and four-wire connections, then distinguish a reference bath check, current injection and a software replay. [Trace the measurement chain](../extension/SENSOR_TO_CPU.md).
 
 ## 3. Industrial measurement and current loops
 
@@ -132,6 +134,8 @@ A normal cyclic task only sees the states that reach its input image when it sam
 The sampled bit is low, the latch is set, and the counter reads two. Now move one pulse across the 10 ms boundary and repeat. Declare when a latch is read and cleared so that each prediction is testable.
 
 </details>
+
+**Computer architecture exercise.** Decode the bytes B3 33 as an unsigned big-endian word. Follow the frame through the interface, DMA buffer, input image and CPU registers. Move its arrival from 16 to 21 ms and determine whether the 20 ms task can use it. [Run the experiment](../extension/SENSOR_TO_CPU.md).
 
 ## 6. Sequencing a pneumatic diverter
 
