@@ -4,9 +4,9 @@
 
 This English learning guide follows a carton from the first sensor transition to a verified sorting decision. A second case follows water through a rinse tank, control valve and spray bar. The two processes pose a recurring engineering question: which independently observed signal would establish that a requested action actually occurred?
 
-Kim Phuc Tran wrote the first draft in 2012 and taught the course in 2013. He revised and completed the core teaching materials between 2014 and 2018. In 2026, he updated the examples and references, edited the English text and published this edition. The survey of connected devices and the industrial AI exercises are new to the 2026 edition. The English manuscript is typeset in the Springer Nature monograph LaTeX style. Its 13 chapters and four appendices include 30 figures, a 35-family device atlas, and student investigations in connected instrumentation, maintenance, PLC deployment and industrial AI. [Author’s teaching profile](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
+Kim Phuc Tran wrote the first draft in 2012 and taught the course in 2013. He revised and completed the core teaching materials between 2014 and 2018. In 2026, he updated the examples and references, edited the English text and published this edition. The survey of connected devices and the industrial AI exercises are new to the 2026 edition. The English manuscript is typeset in the Springer Nature monograph LaTeX style. Its 13 chapters and four appendices include 31 figures, a 35-family device atlas, and student investigations in connected instrumentation, maintenance, PLC deployment and industrial AI. [Author’s teaching profile](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
 
-[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Run the Python practicals](../README.md)
+[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Automatic_Control_Devices.pdf) · [Run the Python practicals](../README.md)
 
 Work through each question before opening the checkpoint. Diagrams in the device chapters describe the example stated in their captions. The laboratory traces are deterministic records of separate, identified simulations. Typical deliverables are a marked-up signal path, a short calculation with units and an observation that could overturn the proposed diagnosis.
 
@@ -146,6 +146,16 @@ A flat textile swatch moves 21 mm between exposure and jaw closure. A camera wit
 *Figure 5.4. The shaded band marks the simulated longitudinal pick tolerance. A hit within this band still requires checks on tool orientation, depth and closure.*
 
 [Run the Python replay, change speed or acceleration, and test the error bound](../extension/VISION_PICK.md).
+
+### Program a PLC with Python and C++
+
+A carton marked 1 kg reaches a checkweigher. Its photoeye can stay high for several scans. Program the station to issue a single accept or review decision, keep the same carton from being counted twice, and rearm after a stop. The acceptance interval is 990–1010 g, inclusive. A 1000 g reading with invalid measurement quality sends the carton to review.
+
+![The package-inspection station accepts at 40 and 130 ms and flags cartons for review at 70 and 90 ms.](figures/plc_scan_paths.png)
+
+*Figure 5.5. Input samples, retained state and decision pulses for fourteen consecutive scans.*
+
+The Python and C++ implementations replay the same CSV and check the state and output of every scan. The Revolution Pi adapter maps Python variables to the local I/O process image. The Arduino Opta sketch uses a debounced button and two LEDs. The IEC Structured Text function block provides a third implementation for a cyclic PLC task. [Instructions, code and test trace](../extension/plc_programming/README.md).
 
 ## 6. Sequencing a pneumatic diverter
 

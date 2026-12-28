@@ -6,7 +6,7 @@
 
 Kim Phuc Tran a rédigé le premier manuscrit en **2012** et a enseigné ce cours en **2013**. De **2014 à 2018**, il a révisé et complété les supports de cours. En **2026**, il a actualisé les exemples et les références, révisé le texte anglais et publié cette édition. Elle comprend une nouvelle présentation des équipements connectés et des exercices sur l’IA industrielle. Ce dépôt contient les travaux pratiques en Python qui accompagnent le manuel.
 
-[Lire le manuel en anglais](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Télécharger le PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Guide illustré en anglais](../textbook/COURSE.md)
+[Lire le manuel en anglais](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Automatic_Control_Devices.pdf) · [Télécharger le PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Automatic_Control_Devices.pdf) · [Guide illustré en anglais](../textbook/COURSE.md)
 
 Depuis la racine du dépôt, lancer `python -m device_labs all --out results`. Ouvrir les CSV et `results/summary.json`. Un tableur français doit utiliser la virgule comme séparateur de champs et le point comme séparateur décimal. Pour chaque expérience, rendre un extrait annoté, une prédiction, le résultat de la variante et une limite de l'essai. Les seuils et délais sont propres à cette simulation.
 
@@ -82,8 +82,14 @@ Les fichiers CSV contiennent des données simulées. Utilisez les [mesures des t
 
 ## Atlas des dispositifs et exercices d’IA industrielle
 
-L’édition anglaise comprend 13 chapitres, quatre annexes et 30 figures. Choisir deux instruments dans l’[inventaire des 35 familles](../atlas/devices.csv) et préciser une vérification indépendante pour chacun. Exécuter `python atlas/replay.py` pour retrouver les décisions sur le filtre, puis `python extension/industrial_ai.py --out results/industrial_ai` pour comparer les erreurs sur les rouleaux dans chaque atelier. [Rejeu du filtre](../atlas/replay.py) · [Exercice textile](../extension/INDUSTRIAL_AI.md) · [Étude des trois convoyeurs](../extension/EDGE.md)
+L’édition anglaise comprend 13 chapitres, quatre annexes et 31 figures. Choisir deux instruments dans l’[inventaire des 35 familles](../atlas/devices.csv) et préciser une vérification indépendante pour chacun. Exécuter `python atlas/replay.py` pour retrouver les décisions sur le filtre, puis `python extension/industrial_ai.py --out results/industrial_ai` pour comparer les erreurs sur les rouleaux dans chaque atelier. [Rejeu du filtre](../atlas/replay.py) · [Exercice textile](../extension/INDUSTRIAL_AI.md) · [Étude des trois convoyeurs](../extension/EDGE.md)
 
 [Rechercher dans l’atlas hors ligne](../atlas/index.html)
 
 [Préhension guidée par caméra : étalonnage, déplacement et fermeture de la pince](../extension/VISION_PICK.md)
+
+## Programmer un automate en Python et en C++
+
+À 70 ms, le colis pèse exactement 1 kg, mais la mesure est marquée invalide. Prévoyez la décision, puis rejouez les quatorze cycles. Repérez la lecture de l’image des entrées dans le programme Python pour Revolution Pi et la commande des deux voyants dans le programme C++ pour Arduino Opta.
+
+[Programmer un automate en Python et en C++](../extension/plc_programming/README.md)

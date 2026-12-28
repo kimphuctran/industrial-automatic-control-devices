@@ -2,7 +2,7 @@
 
 Kim Phuc Tran · Python laboratory companion to the English textbook.
 
-[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated chapters and appendices](textbook/COURSE.md) · [Download the editable LaTeX book](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Control_Devices_Springer_LaTeX.zip)
+[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated chapters and appendices](textbook/COURSE.md) · [Download the editable LaTeX book](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Control_Devices_Springer_LaTeX.zip)
 
 ## Teaching
 
@@ -23,7 +23,7 @@ From 2009 to 2018, I taught the following courses at Phan Chau Trinh University 
 | 2014–2018 | I revised and completed the core teaching materials. |
 | 2026 | I updated the examples and references, edited the English text and published this edition. |
 
-The 159-page English edition includes a survey of connected devices and new industrial AI exercises. Its 13 chapters and four appendices contain 30 figures, four Python laboratories and a virtual commissioning project. The book uses the Springer Nature `SNmono` LaTeX class and measures 170 × 244 mm.
+The 166-page English edition includes a survey of connected devices and new industrial AI exercises. Its 13 chapters and four appendices contain 31 figures, four Python laboratories and a virtual commissioning project. The book uses the Springer Nature `SNmono` LaTeX class and measures 170 × 244 mm.
 
 [Teaching profile of Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran#h.4tq8yq7n190f)
 
@@ -40,6 +40,8 @@ Chapter 13 replays what a maintenance adviser could know before a filter inspect
 Chapters 2 and 5 follow the same temperature reading from a Pt100 reference and a 4–20 mA transmitter to memory and a PLC task. The [sensor-to-CPU practical](extension/SENSOR_TO_CPU.md) lets students reproduce the conversion, change byte order and replay a late sample.
 
 In the [camera-guided picking exercise](extension/VISION_PICK.md), a camera reports the correct part identity, yet a gripper closes upstream. Two belt speeds help distinguish a fixed calibration offset from belt travel during the exposure-to-closure interval.
+
+In [Programming a PLC with Python and C++](extension/plc_programming/README.md), students program a checkweigher that reports one decision per carton. Replay a common trace with Python and C++, map the controller to a Revolution Pi or Arduino Opta, and compare the scan logic with IEC Structured Text.
 
 ## Predictive maintenance on three PLC-controlled conveyors
 

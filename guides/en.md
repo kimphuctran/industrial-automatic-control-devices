@@ -6,7 +6,7 @@
 
 Kim Phuc Tran wrote the first draft in **2012** and taught the course in **2013**. He revised and completed the core teaching materials between **2014 and 2018**. In **2026**, he updated the examples and references, edited the English text and published this edition. The survey of connected devices and the industrial AI exercises are new to the 2026 edition. The Python laboratories in this repository accompany the book.
 
-[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Illustrated course guide](../textbook/COURSE.md)
+[Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Automatic_Control_Devices.pdf) · [Illustrated course guide](../textbook/COURSE.md)
 
 Run `python -m device_labs all --out results` in the repository root. Read each CSV as a time trace, except the calibration CSV, where a row corresponds to one reference mass. For each experiment submit one annotated excerpt, a predicted change, the result, and one limitation of the evidence. All timing, tolerance and acceptance limits below are exercise specifications.
 
@@ -84,8 +84,14 @@ The CSV files contain simulated values. Use the [three-testbed dataset](https://
 
 ## Device atlas and industrial AI extensions
 
-The English edition has 13 chapters, four appendices and 30 figures. Choose two of the [35 device families](../atlas/devices.csv) and describe the independent check needed at each. Run `python atlas/replay.py` to reconstruct three decisions on one filter, then `python extension/industrial_ai.py --out results/industrial_ai` to compare two textile inspection rules by site. Connect the decision audit to threshold transfer across three machines. [Filter replay](../atlas/replay.py) · [Textile walkthrough](../extension/INDUSTRIAL_AI.md) · [Three-conveyor study](../extension/EDGE.md)
+The English edition has 13 chapters, four appendices and 31 figures. Choose two of the [35 device families](../atlas/devices.csv) and describe the independent check needed at each. Run `python atlas/replay.py` to reconstruct three decisions on one filter, then `python extension/industrial_ai.py --out results/industrial_ai` to compare two textile inspection rules by site. Connect the decision audit to threshold transfer across three machines. [Filter replay](../atlas/replay.py) · [Textile walkthrough](../extension/INDUSTRIAL_AI.md) · [Three-conveyor study](../extension/EDGE.md)
 
 [Search the offline atlas](../atlas/index.html)
 
 [Camera-guided picking: calibration, belt travel and jaw timing](../extension/VISION_PICK.md)
+
+## Program a PLC with Python and C++
+
+Read the scan at 70 ms. The carton weighs exactly 1 kg, yet its quality bit is clear. Predict the event, then replay all fourteen rows. Open the Revolution Pi adapter to see where Python receives its input image and the Arduino Opta sketch to see how C++ drives the two indicator LEDs.
+
+[Program a PLC with Python and C++](../extension/plc_programming/README.md)

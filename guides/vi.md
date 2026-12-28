@@ -6,7 +6,7 @@
 
 Kim Phuc Tran biên soạn bản thảo đầu tiên của giáo trình *Thiết bị điều khiển tự động công nghiệp* năm **2012** và giảng dạy học phần này năm **2013**. Từ năm **2014 đến năm 2018**, tác giả chỉnh sửa và hoàn thiện tài liệu giảng dạy. Năm **2026**, tác giả cập nhật ví dụ và tài liệu tham khảo, hiệu đính bản tiếng Anh và công bố giáo trình. Ấn bản này bổ sung phần tổng quan về thiết bị kết nối và các bài tập về AI công nghiệp. Kho mã này chứa các bài thực hành Python đi kèm giáo trình.
 
-[Đọc giáo trình tiếng Anh trực tuyến](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Tải bản PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/59bd1d6542f39115d3f5d70ee8e5df859d191e46/textbook/Industrial_Automatic_Control_Devices.pdf) · [Hướng dẫn minh họa bằng tiếng Anh](../textbook/COURSE.md)
+[Đọc giáo trình tiếng Anh trực tuyến](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Automatic_Control_Devices.pdf) · [Tải bản PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Automatic_Control_Devices.pdf) · [Hướng dẫn minh họa bằng tiếng Anh](../textbook/COURSE.md)
 
 Tại thư mục gốc của kho mã, chạy `python -m device_labs all --out results`. Mở các tệp CSV và `results/summary.json`. Tệp CSV dùng dấu phẩy để phân cột, dấu chấm cho phần thập phân. Với mỗi bài, nộp một trích đoạn dữ liệu có chú thích, dự đoán trước khi đổi tham số, kết quả thu được và một giới hạn của phép thử. Các ngưỡng và thời gian dưới đây là yêu cầu của mô hình dùng trong lớp.
 
@@ -82,8 +82,14 @@ Các tệp CSV do chương trình tạo ra chứa dữ liệu mô phỏng. Dùng
 
 ## Danh mục thiết bị và bài thực hành AI công nghiệp
 
-Ấn bản tiếng Anh gồm 13 chương, bốn phụ lục và 30 hình. Chọn hai thiết bị trong [danh mục 35 nhóm](../atlas/devices.csv) và đề xuất một phép kiểm tra độc lập cho mỗi thiết bị. Chạy `python atlas/replay.py` để dựng lại quyết định về bộ lọc tại ba thời điểm. Sau đó chạy `python extension/industrial_ai.py --out results/industrial_ai` và so sánh sai số phân loại cuộn vải tại từng cơ sở. [Mã bài toán bộ lọc](../atlas/replay.py) · [Bài thực hành kiểm vải](../extension/INDUSTRIAL_AI.md) · [Nghiên cứu ba băng tải](../extension/EDGE.md)
+Ấn bản tiếng Anh gồm 13 chương, bốn phụ lục và 31 hình. Chọn hai thiết bị trong [danh mục 35 nhóm](../atlas/devices.csv) và đề xuất một phép kiểm tra độc lập cho mỗi thiết bị. Chạy `python atlas/replay.py` để dựng lại quyết định về bộ lọc tại ba thời điểm. Sau đó chạy `python extension/industrial_ai.py --out results/industrial_ai` và so sánh sai số phân loại cuộn vải tại từng cơ sở. [Mã bài toán bộ lọc](../atlas/replay.py) · [Bài thực hành kiểm vải](../extension/INDUSTRIAL_AI.md) · [Nghiên cứu ba băng tải](../extension/EDGE.md)
 
 [Tra cứu danh mục ngoại tuyến](../atlas/index.html)
 
 [Robot gắp theo camera: hiệu chuẩn, chuyển động băng tải và thời điểm đóng kẹp](../extension/VISION_PICK.md)
+
+## Lập trình PLC bằng Python và C++
+
+Ở vòng quét 70 ms, kiện hàng nặng đúng 1 kg nhưng tín hiệu báo phép cân hợp lệ bằng 0. Hãy dự đoán kết quả rồi chạy lại cả 14 vòng quét. Đọc chương trình Python trên Revolution Pi để xác định nơi lấy ảnh tiến trình I/O, sau đó xem chương trình C++ trên Arduino Opta điều khiển hai đèn báo như thế nào.
+
+[Lập trình PLC bằng Python và C++](../extension/plc_programming/README.md)
