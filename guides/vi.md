@@ -78,7 +78,7 @@ python -m extension.edge_conveyors
 python -m extension.edge_conveyors --target 0
 ```
 
-Các tệp CSV do chương trình tạo ra chứa dữ liệu mô phỏng. Dùng [bộ dữ liệu thực nghiệm của ba hệ thống băng tải](https://doi.org/10.57745/OHCU8G) cho bài tập nghiên cứu riêng.
+Các tệp CSV do chương trình tạo ra chứa dữ liệu mô phỏng. Dùng [bộ dữ liệu thực nghiệm của ba hệ thống băng tải](https://doi.org/10.57745/OHCU8G) của Le Hoang Nguyen, Kim Duc Tran, Sebastien Thomassey và Kim Phuc Tran cho bài tập nghiên cứu riêng.
 
 ## Danh mục thiết bị và bài thực hành AI công nghiệp
 

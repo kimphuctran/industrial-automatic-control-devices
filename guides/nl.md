@@ -78,7 +78,7 @@ python -m extension.edge_conveyors
 python -m extension.edge_conveyors --target 0
 ```
 
-De CSV-bestanden bevatten gesimuleerde waarden. Gebruik de [meetgegevens van de drie proefopstellingen](https://doi.org/10.57745/OHCU8G) voor de afzonderlijke onderzoeksopdracht.
+De CSV-bestanden bevatten gesimuleerde waarden. Gebruik de [meetgegevens van de drie proefopstellingen](https://doi.org/10.57745/OHCU8G) van Le Hoang Nguyen, Kim Duc Tran, Sebastien Thomassey en Kim Phuc Tran voor de afzonderlijke onderzoeksopdracht.
 
 ## Apparatenatlas en practica industriële AI
 

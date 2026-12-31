@@ -80,7 +80,7 @@ python -m extension.edge_conveyors
 python -m extension.edge_conveyors --target 0
 ```
 
-The CSV files contain simulated values. Use the [three-testbed dataset](https://doi.org/10.57745/OHCU8G) for the separate research exercise.
+The CSV files contain simulated values. Use the [three-testbed dataset](https://doi.org/10.57745/OHCU8G) by Le Hoang Nguyen, Kim Duc Tran, Sebastien Thomassey and Kim Phuc Tran for the separate research exercise.
 
 ## Device atlas and industrial AI extensions
 

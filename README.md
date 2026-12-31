@@ -4,6 +4,8 @@ Kim Phuc Tran · Python laboratory companion to the English textbook.
 
 [Read the English textbook online](https://cdn.jsdelivr.net/gh/kimphuctran/industrial-automatic-control-devices@4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Automatic_Control_Devices.pdf) · [Download the PDF](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Automatic_Control_Devices.pdf) · [Explore the illustrated chapters and appendices](textbook/COURSE.md) · [Download the editable LaTeX book](https://raw.githubusercontent.com/kimphuctran/industrial-automatic-control-devices/4f34713886025d76200b4a82cce46c6e44355c11/textbook/Industrial_Control_Devices_Springer_LaTeX.zip)
 
+[Software credits for references 73, 75, 77 and 78](textbook/COURSE.md#software-credits)
+
 ## Teaching
 
 From 2009 to 2018, I taught the following courses at Phan Chau Trinh University (PCT) and Dong A University (UDA).
@@ -45,7 +47,7 @@ In [Programming a PLC with Python and C++](extension/plc_programming/README.md),
 
 ## Predictive maintenance on three PLC-controlled conveyors
 
-[Chapter 10 case and Python exercise](extension/EDGE.md) · [Research dataset](https://doi.org/10.57745/OHCU8G)
+[Chapter 10 case and Python exercise](extension/EDGE.md) · [Research dataset](https://doi.org/10.57745/OHCU8G) by Le Hoang Nguyen, Kim Duc Tran, Sebastien Thomassey and Kim Phuc Tran
 
 Le Hoang Nguyen’s doctoral research at GEMTEX connects the conveyor practical to human-centred edge AI. When the motor draws more current, which evidence would justify an inspection? Compare thresholds across machines, explain a vibration and current alarm, and measure false alarms and delay. The offline exercise uses simulated data. A separate assignment uses the published recordings.
 

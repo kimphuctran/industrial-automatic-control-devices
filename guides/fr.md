@@ -78,7 +78,7 @@ python -m extension.edge_conveyors
 python -m extension.edge_conveyors --target 0
 ```
 
-Les fichiers CSV contiennent des données simulées. Utilisez les [mesures des trois bancs d’essai](https://doi.org/10.57745/OHCU8G) pour le travail de recherche distinct.
+Les fichiers CSV contiennent des données simulées. Utilisez les [mesures des trois bancs d’essai](https://doi.org/10.57745/OHCU8G) de Le Hoang Nguyen, Kim Duc Tran, Sebastien Thomassey et Kim Phuc Tran pour le travail de recherche distinct.
 
 ## Atlas des dispositifs et exercices d’IA industrielle
 

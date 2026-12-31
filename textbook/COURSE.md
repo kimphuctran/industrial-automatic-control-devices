@@ -262,7 +262,7 @@ The two old frames at 54 and 55 s clear the persistence count. The fresh high re
 
 ### From PLC signals to a maintenance decision
 
-In [Which conveyor needs an inspection?](../extension/EDGE.md), students extend the motor-current experiment to three machines and ask whether an alarm threshold survives a change of equipment. They trace the alert to current and vibration, distinguish operating conditions from data faults and justify the next measurement. The case draws on Le Hoang Nguyen’s ongoing doctorate on human-centred edge AI for predictive maintenance. It includes a [Python simulation](../extension/edge_conveyors.py) and a separate protocol for the [published conveyor recordings](https://doi.org/10.57745/OHCU8G).
+In [Which conveyor needs an inspection?](../extension/EDGE.md), students extend the motor-current experiment to three machines and ask whether an alarm threshold survives a change of equipment. They trace the alert to current and vibration, distinguish operating conditions from data faults and justify the next measurement. The case draws on Le Hoang Nguyen’s ongoing doctorate on human-centred edge AI for predictive maintenance. It includes a [Python simulation](../extension/edge_conveyors.py) and a separate protocol for the [published conveyor recordings](https://doi.org/10.57745/OHCU8G) by Le Hoang Nguyen, Kim Duc Tran, Sebastien Thomassey and Kim Phuc Tran.
 
 A [second exercise](../extension/EDGE.md#6-when-should-the-detector-adapt) draws on Viet Hieu Tran’s doctoral research on explainable anomaly detection in manufacturing. Students examine two load changes on the same conveyor, decide when to keep the current reference model and identify what could be shared across machines in a lightweight federated learning system.
 
@@ -407,3 +407,14 @@ The interval is about 198.02–206.06 g/m². The point candidate changes old err
 </details>
 
 Transfer the question to monitoring equipment. In the three-conveyor study, compare a locally calibrated threshold with one transferred from two other machines on the same target replay. A smaller pooled false-alarm count cannot establish improvement at every machine. Identify one acquisition or operating difference that a technician can check before changing the local baseline. [Three-conveyor study, simulator and research dataset](../extension/EDGE.md)
+
+## Software credits
+
+These credits clarify four references on page 153 of the December 2026 textbook (PDF page 162).
+
+| Reference | Project | Credit |
+|---|---|---|
+| 73 | [TEX-KNOW](https://github.com/kimphuctran/TEX-KNOW/blob/master/CITATION.cff) | Kim Duc Tran and Kim Phuc Tran |
+| 75 | [MIPST-KNOW](https://github.com/kimphuctran/MIPST-KNOW/blob/master/CITATION.cff) | Kim Phuc Tran |
+| 77 | [MESA-SSL](https://github.com/kimphuctran/MESA_SSL#contributors) | Kim Phuc Tran maintains the benchmarks and dashboard. Kim Duc Tran contributed the [reproducibility package](https://github.com/KDucTran/MESA-SSL). |
+| 78 | [Directional MPC](https://github.com/kimphuctran/directional-mpc) | Kim Phuc Tran |
