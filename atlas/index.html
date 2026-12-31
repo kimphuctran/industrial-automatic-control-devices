@@ -12,6 +12,14 @@ main.wrap{padding-top:1.4rem;padding-bottom:1.3rem}.atlas{display:grid;grid-temp
 [hidden]{display:none!important}@media(max-width:780px){.wrap{width:min(100% - 1.4rem,62rem)}header .wrap{gap:.65rem}.atlas{grid-template-columns:1fr}.filters{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:.55rem}ul.families{max-height:12.5rem}.chooser-head{padding:.55rem .8rem}.terms>div{grid-template-columns:minmax(8rem,.85fr) 1.5fr}.families button{padding:.49rem .68rem}}@media(max-width:550px){header .wrap{display:block}.language{display:flex;align-items:center;margin-top:.7rem;gap:.65rem}.language select{min-height:2rem;padding:.27rem .5rem}.filters{grid-template-columns:minmax(0,1fr) auto}.filters label:first-child{grid-column:1/-1}.terms>div{display:block}.terms dd{margin-top:.14rem}.atlas{gap:.7rem}main.wrap{padding-top:.8rem}}
 @media print{header{background:white;color:black;border-bottom:1px solid var(--line)}header p{color:var(--muted)}.toolbar,.chooser,.language,.skip,footer{display:none!important}.atlas{display:block}.record{border:none}.wrap{width:100%}article.record{padding:0}.terms>div{break-inside:avoid}.source a::after{content:" (" attr(href) ")";font-weight:400}}
 </style>
+
+<style>
+.lab-brief{box-sizing:border-box;min-width:0;max-width:100%;margin:1rem 0;padding:.75rem 1rem;border-inline-start:4px solid #177269;border-radius:0 .45rem .45rem 0;background:#edf7f4;color:#163d3b;font:normal .95rem/1.48 system-ui,sans-serif;text-align:start;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none;grid-column:1/-1}
+.lab-brief .lab-step+.lab-step{margin-top:.28rem}
+.lab-brief .lab-label{font-weight:700;color:#125b53;margin-inline-end:.42em}
+.lab-brief[hidden],html:not(:lang(en)) .lab-brief [lang=en],html:not(:lang(fr)) .lab-brief [lang=fr],html:not(:lang(nl)) .lab-brief [lang=nl],html:not(:lang(vi)) .lab-brief [lang=vi]{display:none}
+@media(max-width:540px){.lab-brief{padding:.65rem .75rem;margin:.75rem 0}}
+</style>
 </head>
 <body>
 <a class="skip" id="skip" href="#detail-title">Skip to device details</a>
@@ -23,6 +31,13 @@ main.wrap{padding-top:1.4rem;padding-bottom:1.3rem}.atlas{display:grid;grid-temp
 <button class="reset" id="reset" type="button">Reset</button>
 </div></div>
 <main class="wrap"><noscript>This offline atlas requires JavaScript. The companion CSV contains the same device records.</noscript>
+
+<div class="lab-brief">
+<div lang="en"><div class="lab-step"><span class="lab-label">Goal</span>Decide what evidence would confirm a device reading.</div><div class="lab-step"><span class="lab-label">Try it</span>Select two families in one category. For each, connect the measured quantity to a failure mode and an independent check.</div><div class="lab-step"><span class="lab-label">Why it matters</span>A plausible reading can survive a fault. Explain which check would distinguish a fault from a real process change.</div></div>
+<div lang="fr"><div class="lab-step"><span class="lab-label">Objectif</span>Déterminer quelle preuve permet de confirmer une mesure.</div><div class="lab-step"><span class="lab-label">À essayer</span>Choisissez deux familles dans une catégorie. Pour chacune, reliez la grandeur mesurée à une défaillance et à un contrôle indépendant.</div><div class="lab-step"><span class="lab-label">Enjeu</span>Une valeur plausible peut subsister malgré une panne. Quel contrôle distinguerait cette panne d’une variation réelle du procédé ?</div></div>
+<div lang="nl"><div class="lab-step"><span class="lab-label">Doel</span>Bepaal welk bewijs een meetwaarde kan bevestigen.</div><div class="lab-step"><span class="lab-label">Probeer het</span>Kies twee families in dezelfde categorie. Koppel voor elk de meetgrootheid aan een mogelijke storing en een onafhankelijke controle.</div><div class="lab-step"><span class="lab-label">Waarom dit telt</span>Een meetwaarde kan bij een storing aannemelijk blijven. Leg uit welke controle een storing van een echte procesverandering onderscheidt.</div></div>
+<div lang="vi"><div class="lab-step"><span class="lab-label">Mục tiêu</span>Xác định bằng chứng cần thiết để kiểm chứng số đo của thiết bị.</div><div class="lab-step"><span class="lab-label">Thử làm</span>Chọn hai họ thiết bị cùng nhóm. Với mỗi họ, liên hệ đại lượng đo với một dạng hỏng và một phép kiểm tra độc lập.</div><div class="lab-step"><span class="lab-label">Ý nghĩa</span>Thiết bị hỏng vẫn có thể cho số đo có vẻ hợp lý. Hãy giải thích cách phân biệt lỗi thiết bị với biến đổi thật của quá trình.</div></div>
+</div>
 <div class="atlas"><section class="chooser" aria-labelledby="list-title"><div class="chooser-head"><h2 id="list-title">Device families</h2><span class="count" id="count" role="status" aria-live="polite" aria-atomic="true"></span></div>
 <ul id="families" class="families" aria-labelledby="list-title"></ul><p class="empty" id="no-results" hidden></p></section>
 <article class="record" aria-labelledby="detail-title"><p class="type" id="record-category"></p><h2 tabindex="-1" id="detail-title"></h2><p class="note" id="english-note" hidden></p><dl id="terms" class="terms"></dl><p class="source" id="source"></p></article></div></main>
