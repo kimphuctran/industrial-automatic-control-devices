@@ -73,3 +73,9 @@ Open `results/summary.json` for the scores and the five CSV files for the underl
 | [Capstone](device_labs/capstone.py) | Does stale feedback interrupt an ongoing diversion and inhibit uncommanded restart? | Three completed diversions normally, two under the age challenge |
 
 Each guide gives a perturbation, its expected result and an interpretation question. A passed model test is evidence about the simulated logic and parameters used in the exercise. All outputs are files on the local computer.
+
+## Project history
+
+My work on industrial monitoring in 2016–2023 gave me a way to extend the course I first taught in 2013. For the 2026 English edition, I developed practical exercises in which students use a conveyor simulation to distinguish a motor-current alarm from an unusable reading.
+
+— Kim Phuc Tran
